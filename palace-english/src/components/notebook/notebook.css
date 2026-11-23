@@ -1,0 +1,35 @@
+.question-notebook {
+  margin-block: 1rem; border: 1px solid var(--paper-line); border-radius: .7rem;
+  background: #fffcf5; color: var(--ink); min-width: 0;
+}
+.notebook-toggle {
+  display: flex; justify-content: space-between; align-items: center; width: 100%;
+  padding: .75rem 1rem; border: 0; border-radius: inherit; text-align: left;
+  background: transparent; color: var(--green-dark); font-weight: 600;
+}
+.notebook-chevron { font-size: .9rem; }
+.notebook-panel { padding: .1rem 1rem 1rem; }
+.notebook-origin { margin: .5rem 0 .8rem; color: var(--ink-soft); }
+.notebook-field, .notebook-ink-label { display: block; font-weight: 600; }
+.notebook-field textarea { width: 100%; resize: vertical; min-height: 4.5rem; font: inherit; font-weight: 400;
+  border: 1px solid var(--paper-line); border-radius: .45rem; padding: .5rem; margin-block: .35rem .6rem; }
+.notebook-hand svg { display: block; width: min(100%,30rem); height: auto; aspect-ratio: 3; margin-block: .35rem;
+  border: 1px solid var(--paper-line); border-radius: .45rem; touch-action: none; user-select: none;
+  background: repeating-linear-gradient(to bottom, #fff 0, #fff calc(25% - 1px), #ede6d6 25%); color: var(--green-dark); cursor: crosshair; }
+.notebook-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
+.notebook-dictation { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-block: .2rem .85rem; }
+.notebook-dictation p, .notebook-dictation label { width: 100%; margin-block: .3rem; }
+.notebook-status { color: var(--green-dark); }
+.notebook-status[role=alert] { color: var(--danger); }
+.notebook-status:empty { display: none; }
+.notebook-entries { margin-top: 1rem; border-top: 1px solid var(--paper-line); padding-top: .75rem; }
+.notebook-entries h3 { font-size: 1.05rem; }
+.notebook-entries ul { padding: 0; margin: .4rem 0 .85rem; list-style: none; }
+.notebook-entries li + li { border-top: 1px solid var(--paper-line); }
+.notebook-entries button { width: 100%; min-height: 2.75rem; padding: .5rem .15rem; border: 0; background: transparent; text-align: left; color: var(--ink); }
+.notebook-entries strong, .notebook-entries span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notebook-entries strong { color: var(--green-dark); font-size: .85rem; }
+.notebook-entries p { color: var(--ink-soft); margin-bottom: 0; }
+.notebook-dictation { margin-bottom: .8rem; }
+.notebook-dictation p { margin: .35rem 0; }
+.notebook-dictation button { margin: .15rem .4rem .15rem 0; }

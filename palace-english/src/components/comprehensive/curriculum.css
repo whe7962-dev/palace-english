@@ -1,0 +1,30 @@
+.book-header .course-nav, .curriculum-top nav { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; }
+.course-nav a, .curriculum a { color: var(--green-dark); text-underline-offset: .22em; }
+.course-nav a { font-size: .9rem; }
+.curriculum { min-height: 100vh; background: var(--paper); }
+.curriculum-top { margin: 0 auto; max-width: 80rem; padding: 1.15rem clamp(1rem, 4vw, 3rem); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--paper-line); }
+.curriculum-brand { font: 650 1.45rem var(--font-title); text-decoration: none; }
+.curriculum-top a[aria-current=page] { font-weight: 700; }
+.curriculum-body { max-width: 61rem; padding: 2rem clamp(1rem, 4vw, 2.4rem) 4rem; margin: 0 auto; }
+.curriculum-body h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+.curriculum-intro, .challenge-status p, .challenge-preview-card p { line-height: 1.65; color: var(--ink-soft); }
+.chart-filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 1.5rem; }
+.chart-filters button, .chart-symbols summary { border: 1px solid var(--paper-line); border-radius: .65rem; padding: .5rem .85rem; background: white; color: var(--ink); cursor: pointer; }
+.chart-filters [aria-pressed=true] { background: var(--green-dark); color: white; }
+.chart-family, .challenge-status, .challenge-preview-card { padding: 1.15rem clamp(1rem, 3vw, 1.65rem); background: #fffdf6; border: 1px solid var(--paper-line); border-radius: 1rem; margin-bottom: 1rem; }
+.chart-family h2 { display: flex; gap: .7rem; align-items: baseline; color: var(--green-dark); }
+.chart-family h2 span, .chart-row h4 { font: 500 .9rem var(--font-body); color: var(--ink-soft); }
+.chart-group { padding-top: .9rem; }
+.chart-group h3 { border-bottom: 1px solid var(--paper-line); padding-bottom: .3rem; }
+.chart-row { display: grid; grid-template-columns: 6.5rem 1fr; gap: .65rem; padding: .55rem 0; }
+.chart-row h4 { margin: .6rem 0; }
+.chart-symbols { display: flex; gap: .55rem; flex-wrap: wrap; align-items: flex-start; }
+.chart-symbols summary { font: 1.25rem var(--font-ipa); }
+.chart-symbols dl { margin: .6rem 0; display: grid; grid-template-columns: auto 1fr; gap: .3rem .5rem; font-size: .9rem; }
+.chart-symbols dt { color: var(--ink-soft); }
+.chart-symbols dd { margin: 0; }
+.curriculum .curriculum-cta { display: inline-block; padding: .6rem 1.2rem; border-radius: .65rem; color: white; background: var(--green-dark); text-decoration: none; }
+.challenge-preview-card li { padding: .3rem; }
+@media (max-width: 520px) { .chart-row { grid-template-columns: 1fr; gap: .1rem; } .book-header .group-chip { display: none; } }
+.challenge-mode-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; padding-left: 1.7rem; }
+@media (max-width: 520px) { .challenge-mode-list { grid-template-columns: 1fr; } }

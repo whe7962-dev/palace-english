@@ -1,0 +1,1907 @@
+{
+  "schema_version": 1,
+  "unit_id": "front_vowels",
+  "language": "en-US",
+  "asset_base": ".",
+  "lessons": [
+    {
+      "id": "front_01",
+      "order": 1,
+      "symbol": "/iː/",
+      "video_asset_id": "video_01",
+      "diagram_asset_id": "diagram_01",
+      "source_video_symbol": "/i/",
+      "mouth_tip_zh": "双唇不圆，嘴角略向两侧展开。",
+      "tongue_tip_zh": "抬高舌头前部。",
+      "video_reference_points_zh": "42、52 秒看双唇，62 秒看舌位说明。",
+      "words": [
+        {
+          "id": "word_01",
+          "text": "sheep",
+          "meaning_zh": "绵羊",
+          "ipa_us": "/ʃip/",
+          "target_symbol": "/iː/",
+          "target_grapheme": "ee",
+          "audio_by_speaker": {
+            "speaker_a": "word_01_a",
+            "speaker_b": "word_01_b"
+          },
+          "review_audio_by_speaker": {}
+        },
+        {
+          "id": "word_02",
+          "text": "seat",
+          "meaning_zh": "座位",
+          "ipa_us": "/sit/",
+          "target_symbol": "/iː/",
+          "target_grapheme": "ea",
+          "audio_by_speaker": {
+            "speaker_a": "word_02_a",
+            "speaker_b": "word_02_b"
+          },
+          "review_audio_by_speaker": {}
+        },
+        {
+          "id": "word_03",
+          "text": "she",
+          "meaning_zh": "她",
+          "ipa_us": "/ʃi/",
+          "target_symbol": "/iː/",
+          "target_grapheme": "e",
+          "audio_by_speaker": {
+            "speaker_a": "word_03_a",
+            "speaker_b": "word_03_b"
+          },
+          "review_audio_by_speaker": {}
+        }
+      ],
+      "sentence_slot_id": "sentence_01"
+    },
+    {
+      "id": "front_02",
+      "order": 2,
+      "symbol": "/ɪ/",
+      "video_asset_id": "video_02",
+      "diagram_asset_id": "diagram_02",
+      "source_video_symbol": "/I/",
+      "mouth_tip_zh": "双唇放松，嘴稍微张开。",
+      "tongue_tip_zh": "舌头放松，前部轻轻抬起。",
+      "video_reference_points_zh": "32 秒看口形，42 秒看舌位说明。",
+      "words": [
+        {
+          "id": "word_04",
+          "text": "ship",
+          "meaning_zh": "船",
+          "ipa_us": "/ʃɪp/",
+          "target_symbol": "/ɪ/",
+          "target_grapheme": "i",
+          "audio_by_speaker": {
+            "speaker_a": "word_04_a",
+            "speaker_b": "word_04_b"
+          },
+          "review_audio_by_speaker": {}
+        },
+        {
+          "id": "word_05",
+          "text": "sit",
+          "meaning_zh": "坐",
+          "ipa_us": "/sɪt/",
+          "target_symbol": "/ɪ/",
+          "target_grapheme": "i",
+          "audio_by_speaker": {
+            "speaker_a": "word_05_a",
+            "speaker_b": "word_05_b"
+          },
+          "review_audio_by_speaker": {}
+        },
+        {
+          "id": "word_06",
+          "text": "bit",
+          "meaning_zh": "一点；小块",
+          "ipa_us": "/bɪt/",
+          "target_symbol": "/ɪ/",
+          "target_grapheme": "i",
+          "audio_by_speaker": {
+            "speaker_a": "word_06_a",
+            "speaker_b": "word_06_b"
+          },
+          "review_audio_by_speaker": {}
+        }
+      ],
+      "sentence_slot_id": "sentence_02"
+    },
+    {
+      "id": "front_03",
+      "order": 3,
+      "symbol": "/e/",
+      "video_asset_id": "video_03",
+      "diagram_asset_id": "diagram_03",
+      "source_video_symbol": "/ɛ/",
+      "mouth_tip_zh": "双唇放松，下巴自然打开。",
+      "tongue_tip_zh": "舌头放松、靠前，比上一音略低。",
+      "video_reference_points_zh": "42 秒看口形，48 至 56 秒看舌位说明。",
+      "words": [
+        {
+          "id": "word_07",
+          "text": "bed",
+          "meaning_zh": "床",
+          "ipa_us": "/bɛd/",
+          "target_symbol": "/e/",
+          "target_grapheme": "e",
+          "audio_by_speaker": {
+            "speaker_a": "word_07_a",
+            "speaker_b": "word_07_b"
+          },
+          "review_audio_by_speaker": {}
+        },
+        {
+          "id": "word_08",
+          "text": "pen",
+          "meaning_zh": "钢笔；笔",
+          "ipa_us": "/pɛn/",
+          "target_symbol": "/e/",
+          "target_grapheme": "e",
+          "audio_by_speaker": {
+            "speaker_a": "word_08_a",
+            "speaker_b": "word_08_b"
+          },
+          "review_audio_by_speaker": {}
+        },
+        {
+          "id": "word_09",
+          "text": "said",
+          "meaning_zh": "说（say的过去式/过去分词）",
+          "ipa_us": "/sɛd/",
+          "target_symbol": "/e/",
+          "target_grapheme": "ai",
+          "audio_by_speaker": {
+            "speaker_a": "word_09_a",
+            "speaker_b": "word_09_b"
+          },
+          "review_audio_by_speaker": {}
+        }
+      ],
+      "sentence_slot_id": "sentence_03"
+    },
+    {
+      "id": "front_04",
+      "order": 4,
+      "symbol": "/æ/",
+      "video_asset_id": "video_04",
+      "diagram_asset_id": "diagram_04",
+      "source_video_symbol": "/æ/",
+      "mouth_tip_zh": "下巴放低，开口比 /e/ 更大。",
+      "tongue_tip_zh": "舌头放低，舌身靠前。",
+      "video_reference_points_zh": "24 秒看开口，36、47 秒看舌位说明。",
+      "words": [
+        {
+          "id": "word_10",
+          "text": "cat",
+          "meaning_zh": "猫",
+          "ipa_us": "/kæt/",
+          "target_symbol": "/æ/",
+          "target_grapheme": "a",
+          "audio_by_speaker": {
+            "speaker_a": "word_10_a",
+            "speaker_b": "word_10_b"
+          },
+          "review_audio_by_speaker": {}
+        },
+        {
+          "id": "word_11",
+          "text": "hat",
+          "meaning_zh": "帽子",
+          "ipa_us": "/hæt/",
+          "target_symbol": "/æ/",
+          "target_grapheme": "a",
+          "audio_by_speaker": {
+            "speaker_a": "word_11_a",
+            "speaker_b": "word_11_b"
+          },
+          "review_audio_by_speaker": {}
+        },
+        {
+          "id": "word_12",
+          "text": "pan",
+          "meaning_zh": "平底锅",
+          "ipa_us": "/pæn/",
+          "target_symbol": "/æ/",
+          "target_grapheme": "a",
+          "audio_by_speaker": {
+            "speaker_b": "word_12_b"
+          },
+          "review_audio_by_speaker": {
+            "speaker_a": "word_12_a"
+          }
+        }
+      ],
+      "sentence_slot_id": "sentence_04"
+    }
+  ],
+  "assets": {
+    "video_01": {
+      "type": "lesson_video",
+      "path": "video/front_01_video_original.mp4",
+      "mime_type": "video/mp4",
+      "bytes": 28596619,
+      "sha256": "020c1dfbd148add52187354fb68caaf78813eb8363c48b079b90ed81c24fc358",
+      "course_symbols": [
+        "/iː/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "原片已核",
+      "duration_seconds": 120.298,
+      "speaker_id": "video_speaker_01",
+      "source": {
+        "title_or_transcript": "How to Pronounce: /i/ Sound",
+        "page": "https://learningenglish.voanews.com/a/5401470.html",
+        "media_url": "https://voa-video-ns.akamaized.net/pangeavideo/2020/05/e/ee/eec66b6e-555d-4158-ae42-007f03241cef_720p.mp4?cb=ed63e7daf",
+        "attribution": "VOA Learning English; John Russell",
+        "license": "VOA 独家制作条款；第三方内容、商标另计",
+        "license_url": "https://learningenglish.voanews.com/p/6021.html",
+        "changes_zh": "字节与交接原片一致；全流解码与抽帧核对，英语讲解含教学动画。"
+      }
+    },
+    "diagram_01": {
+      "type": "articulation_diagram",
+      "path": "diagrams/front_01_tongue.svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 15781,
+      "sha256": "4a1d2b3e2abd6da8afe02c74701d70851048720412d204654d475ebcc2d9e96d",
+      "course_symbols": [
+        "/iː/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "上游原图已核",
+      "source": {
+        "title_or_transcript": "i",
+        "page": "https://github.com/drammock/phonetics-teaching-assets",
+        "media_url": "https://raw.githubusercontent.com/drammock/phonetics-teaching-assets/main/midsaggital_articulations/vowels/svg/i.svg",
+        "attribution": "Richard Wright, Dan McCloy",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "静态教学图；与上游 SVG 文件逐字节一致，仅重命名。"
+      }
+    },
+    "video_02": {
+      "type": "lesson_video",
+      "path": "video/front_02_video_original.mp4",
+      "mime_type": "video/mp4",
+      "bytes": 23897925,
+      "sha256": "88df88fc263b8499706ccb769ce60b8f20c1ef7fff26062dbcdde54cb22f6c76",
+      "course_symbols": [
+        "/ɪ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "原片已核",
+      "duration_seconds": 120.17,
+      "speaker_id": "video_speaker_01",
+      "source": {
+        "title_or_transcript": "How to Pronounce: /I/ Sound",
+        "page": "https://learningenglish.voanews.com/a/5401468.html",
+        "media_url": "https://voa-video-ns.akamaized.net/pangeavideo/2020/05/4/42/42ed0e7d-dcb0-45dd-b820-282b4906bc72_720p.mp4?cb=ed6436b11",
+        "attribution": "VOA Learning English; John Russell",
+        "license": "VOA 独家制作条款；第三方内容、商标另计",
+        "license_url": "https://learningenglish.voanews.com/p/6021.html",
+        "changes_zh": "字节与交接原片一致；全流解码与抽帧核对，英语讲解含教学动画。"
+      }
+    },
+    "diagram_02": {
+      "type": "articulation_diagram",
+      "path": "diagrams/front_02_tongue.svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 15810,
+      "sha256": "1285ca99626c7d9ccde4311fb5e6d3c39d4498de4bf0dab51288737c960b96a4",
+      "course_symbols": [
+        "/ɪ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "上游原图已核",
+      "source": {
+        "title_or_transcript": "ɪ",
+        "page": "https://github.com/drammock/phonetics-teaching-assets",
+        "media_url": "https://raw.githubusercontent.com/drammock/phonetics-teaching-assets/main/midsaggital_articulations/vowels/svg/%C9%AA.svg",
+        "attribution": "Richard Wright, Dan McCloy",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "静态教学图；与上游 SVG 文件逐字节一致，仅重命名。"
+      }
+    },
+    "video_03": {
+      "type": "lesson_video",
+      "path": "video/front_03_video_original.mp4",
+      "mime_type": "video/mp4",
+      "bytes": 26752987,
+      "sha256": "72e21447eac8b3ebd3df9ebedbc8b19a959843b88bad57e40b96e0819d0a8bd5",
+      "course_symbols": [
+        "/e/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "原片已核",
+      "duration_seconds": 120.341,
+      "speaker_id": "video_speaker_01",
+      "source": {
+        "title_or_transcript": "How to Pronounce: /ɛ/ As in Technology",
+        "page": "https://learningenglish.voanews.com/a/5447396.html",
+        "media_url": "https://voa-video-ns.akamaized.net/pangeavideo/2020/06/f/f8/f87c4e7a-dfe8-4f4a-a13c-7ac5d075a2c6_720p.mp4?cb=ed669971e",
+        "attribution": "VOA Learning English; John Russell",
+        "license": "VOA 独家制作条款；第三方内容、商标另计",
+        "license_url": "https://learningenglish.voanews.com/p/6021.html",
+        "changes_zh": "字节与交接原片一致；全流解码与抽帧核对，英语讲解含教学动画。"
+      }
+    },
+    "diagram_03": {
+      "type": "articulation_diagram",
+      "path": "diagrams/front_03_tongue.svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 15805,
+      "sha256": "87f4596cb888fb4e00c1db6b9d090bc8cab59adf5f6003f3909600a0ade0ce1e",
+      "course_symbols": [
+        "/e/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "上游原图已核",
+      "source": {
+        "title_or_transcript": "ɛ",
+        "page": "https://github.com/drammock/phonetics-teaching-assets",
+        "media_url": "https://raw.githubusercontent.com/drammock/phonetics-teaching-assets/main/midsaggital_articulations/vowels/svg/%C9%9B.svg",
+        "attribution": "Richard Wright, Dan McCloy",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "静态教学图；与上游 SVG 文件逐字节一致，仅重命名。"
+      }
+    },
+    "video_04": {
+      "type": "lesson_video",
+      "path": "video/front_04_video_original.mp4",
+      "mime_type": "video/mp4",
+      "bytes": 24930413,
+      "sha256": "cd67d529803bace94701f96d1044e8aede77bea03f5ef93e5e40c9d0579df76d",
+      "course_symbols": [
+        "/æ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "原片已核",
+      "duration_seconds": 112.021,
+      "speaker_id": "video_speaker_01",
+      "source": {
+        "title_or_transcript": "How to Pronounce: /æ/ A Relaxed Sound",
+        "page": "https://learningenglish.voanews.com/a/5467959.html",
+        "media_url": "https://voa-video-ns.akamaized.net/pangeavideo/2020/06/5/55/55c96ac7-c027-4f0c-acd6-924ae1f93ec6_720p.mp4?cb=ed67d8c37",
+        "attribution": "VOA Learning English; John Russell",
+        "license": "VOA 独家制作条款；第三方内容、商标另计",
+        "license_url": "https://learningenglish.voanews.com/p/6021.html",
+        "changes_zh": "字节与交接原片一致；全流解码与抽帧核对，英语讲解含教学动画。"
+      }
+    },
+    "diagram_04": {
+      "type": "articulation_diagram",
+      "path": "diagrams/front_04_tongue.svg",
+      "mime_type": "image/svg+xml",
+      "bytes": 15932,
+      "sha256": "d793a814dddd9ad00fe82f22be6d062dd1abd12d01e4875a3c1b5ca96b11618e",
+      "course_symbols": [
+        "/æ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "上游原图已核",
+      "source": {
+        "title_or_transcript": "æ",
+        "page": "https://github.com/drammock/phonetics-teaching-assets",
+        "media_url": "https://raw.githubusercontent.com/drammock/phonetics-teaching-assets/main/midsaggital_articulations/vowels/svg/%C3%A6.svg",
+        "attribution": "Richard Wright, Dan McCloy",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "静态教学图；与上游 SVG 文件逐字节一致，仅重命名。"
+      }
+    },
+    "word_01_a": {
+      "type": "word_audio",
+      "path": "words/front_01_word_speaker_a.wav",
+      "mime_type": "audio/wav",
+      "bytes": 66952,
+      "sha256": "40f9444540c26de76620ae698827d7887cca8912980fc7d65cdd38657f31de12",
+      "course_symbols": [
+        "/iː/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "已有·含原听审记录",
+      "duration_seconds": 0.6966,
+      "speaker_id": "speaker_a",
+      "review_note_zh": "本批 A 的录音中全文件 RMS 最低；与 said 对照试听响度。",
+      "source": {
+        "title_or_transcript": "sheep",
+        "page": "https://commons.wikimedia.org/wiki/File:En-us-sheep.ogg",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/En-us-sheep.ogg",
+        "attribution": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes_zh": "交接版 WAV 原样复制；已与原始 OGG 解码结果逐样点比对。"
+      }
+    },
+    "word_01_b": {
+      "type": "word_audio",
+      "path": "words/front_01_word_speaker_b.wav",
+      "mime_type": "audio/wav",
+      "bytes": 62252,
+      "sha256": "374a6f62618cda484c95e2818a68a2128e192590b244199e55e8c7abbd5f731d",
+      "course_symbols": [
+        "/iː/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 0.648,
+      "speaker_id": "speaker_b",
+      "source": {
+        "title_or_transcript": "sheep",
+        "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-sheep.wav",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/LL-Q1860_%28eng%29-Grendelkhan-sheep.wav",
+        "attribution": "Grendelkhan · Lingua Libre",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "更正源 WAV 的 RIFF 长度字段（少写 4 字节）；全部 PCM 字节保留，未重采样。"
+      }
+    },
+    "word_02_a": {
+      "type": "word_audio",
+      "path": "words/front_02_word_speaker_a.wav",
+      "mime_type": "audio/wav",
+      "bytes": 73640,
+      "sha256": "5f44796b10e800ff969d257bfea6b00a5c5d3d3d5449c2455030939e3f0fa4ca",
+      "course_symbols": [
+        "/iː/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "已有·含原听审记录",
+      "duration_seconds": 0.7663,
+      "speaker_id": "speaker_a",
+      "source": {
+        "title_or_transcript": "seat",
+        "page": "https://commons.wikimedia.org/wiki/File:En-us-seat.ogg",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/En-us-seat.ogg",
+        "attribution": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes_zh": "交接版 WAV 原样复制；已与原始 OGG 解码结果逐样点比对。"
+      }
+    },
+    "word_02_b": {
+      "type": "word_audio",
+      "path": "words/front_02_word_speaker_b.wav",
+      "mime_type": "audio/wav",
+      "bytes": 60204,
+      "sha256": "7b94aa42e43ca6105c3bf79f223bc2e6d1d43e1046ce80e84c2bed3f2337186b",
+      "course_symbols": [
+        "/iː/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 0.6267,
+      "speaker_id": "speaker_b",
+      "source": {
+        "title_or_transcript": "seat",
+        "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-seat.wav",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/LL-Q1860_%28eng%29-Grendelkhan-seat.wav",
+        "attribution": "Grendelkhan · Lingua Libre",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "更正源 WAV 的 RIFF 长度字段（少写 4 字节）；全部 PCM 字节保留，未重采样。"
+      }
+    },
+    "word_03_a": {
+      "type": "word_audio",
+      "path": "words/front_03_word_speaker_a.wav",
+      "mime_type": "audio/wav",
+      "bytes": 61380,
+      "sha256": "4564bf16e3f7f4613522f4d4c354c0a504b065a5b49b77c38679bb023fc9039b",
+      "course_symbols": [
+        "/iː/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "已有·含原听审记录",
+      "duration_seconds": 0.6386,
+      "speaker_id": "speaker_a",
+      "source": {
+        "title_or_transcript": "she",
+        "page": "https://commons.wikimedia.org/wiki/File:En-us-she.ogg",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/b/b3/En-us-she.ogg",
+        "attribution": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes_zh": "交接版 WAV 原样复制；已与原始 OGG 解码结果逐样点比对。"
+      }
+    },
+    "word_03_b": {
+      "type": "word_audio",
+      "path": "words/front_03_word_speaker_b.wav",
+      "mime_type": "audio/wav",
+      "bytes": 65068,
+      "sha256": "7e3725288329b38572b16466c4df3dee7c9e0ea7fa8c13f30fe66dac6945bc1c",
+      "course_symbols": [
+        "/iː/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 0.6773,
+      "speaker_id": "speaker_b",
+      "source": {
+        "title_or_transcript": "she",
+        "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-she.wav",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/LL-Q1860_%28eng%29-Grendelkhan-she.wav",
+        "attribution": "Grendelkhan · Lingua Libre",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "更正源 WAV 的 RIFF 长度字段（少写 4 字节）；全部 PCM 字节保留，未重采样。"
+      }
+    },
+    "word_04_a": {
+      "type": "word_audio",
+      "path": "words/front_04_word_speaker_a.wav",
+      "mime_type": "audio/wav",
+      "bytes": 58036,
+      "sha256": "7c50ece1cf153332c893790545c0ab004d93b678a2ebb18bf10d19eaca5ab641",
+      "course_symbols": [
+        "/ɪ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "已有·含原听审记录",
+      "duration_seconds": 0.6037,
+      "speaker_id": "speaker_a",
+      "source": {
+        "title_or_transcript": "ship",
+        "page": "https://commons.wikimedia.org/wiki/File:En-us-ship.ogg",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/En-us-ship.ogg",
+        "attribution": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes_zh": "交接版 WAV 原样复制；已与原始 OGG 解码结果逐样点比对。"
+      }
+    },
+    "word_04_b": {
+      "type": "word_audio",
+      "path": "words/front_04_word_speaker_b.wav",
+      "mime_type": "audio/wav",
+      "bytes": 58156,
+      "sha256": "313eadf7a0ab739441b906b310290025ae4f9e98abc03e1fe1c235c601c2681d",
+      "course_symbols": [
+        "/ɪ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 0.6053,
+      "speaker_id": "speaker_b",
+      "source": {
+        "title_or_transcript": "ship",
+        "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-ship.wav",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/LL-Q1860_%28eng%29-Grendelkhan-ship.wav",
+        "attribution": "Grendelkhan · Lingua Libre",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "更正源 WAV 的 RIFF 长度字段（少写 4 字节）；全部 PCM 字节保留，未重采样。"
+      }
+    },
+    "word_05_a": {
+      "type": "word_audio",
+      "path": "words/front_05_word_speaker_a.wav",
+      "mime_type": "audio/wav",
+      "bytes": 61380,
+      "sha256": "f7e4e1f37ac68494998cfb1d806b1de10b9cc4ff353b3230bd8387512e802555",
+      "course_symbols": [
+        "/ɪ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "已有·含原听审记录",
+      "duration_seconds": 0.6386,
+      "speaker_id": "speaker_a",
+      "source": {
+        "title_or_transcript": "sit",
+        "page": "https://commons.wikimedia.org/wiki/File:En-us-sit.ogg",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/En-us-sit.ogg",
+        "attribution": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes_zh": "交接版 WAV 原样复制；已与原始 OGG 解码结果逐样点比对。"
+      }
+    },
+    "word_05_b": {
+      "type": "word_audio",
+      "path": "words/front_05_word_speaker_b.wav",
+      "mime_type": "audio/wav",
+      "bytes": 58156,
+      "sha256": "48989ad5b358ab54886f9c560c9a2fad5a69ff3097ad1c68806163a9986fa351",
+      "course_symbols": [
+        "/ɪ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 0.6053,
+      "speaker_id": "speaker_b",
+      "source": {
+        "title_or_transcript": "sit",
+        "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-sit.wav",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/3/34/LL-Q1860_%28eng%29-Grendelkhan-sit.wav",
+        "attribution": "Grendelkhan · Lingua Libre",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "更正源 WAV 的 RIFF 长度字段（少写 4 字节）；全部 PCM 字节保留，未重采样。"
+      }
+    },
+    "word_06_a": {
+      "type": "word_audio",
+      "path": "words/front_06_word_speaker_a.wav",
+      "mime_type": "audio/wav",
+      "bytes": 58036,
+      "sha256": "4fc62129a7af91c8315cbf8e22dcb67253e839862b55ccf3803ea537a15c4ba3",
+      "course_symbols": [
+        "/ɪ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 0.6037,
+      "speaker_id": "speaker_a",
+      "source": {
+        "title_or_transcript": "bit",
+        "page": "https://commons.wikimedia.org/wiki/File:En-us-bit.ogg",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/En-us-bit.ogg",
+        "attribution": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes_zh": "原始 OGG 解码为 WAV，重采样为 48 kHz，去除非音频标签，保留完整语音。"
+      }
+    },
+    "word_06_b": {
+      "type": "word_audio",
+      "path": "words/front_06_word_speaker_b.wav",
+      "mime_type": "audio/wav",
+      "bytes": 58924,
+      "sha256": "e8ac1cea0bc469c9a7e1ed7fa54bdbd31eeb6702d8013fa13849cfd952e560b2",
+      "course_symbols": [
+        "/ɪ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 0.6133,
+      "speaker_id": "speaker_b",
+      "source": {
+        "title_or_transcript": "bit",
+        "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bit.wav",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/LL-Q1860_%28eng%29-Grendelkhan-bit.wav",
+        "attribution": "Grendelkhan · Lingua Libre",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "更正源 WAV 的 RIFF 长度字段（少写 4 字节）；全部 PCM 字节保留，未重采样。"
+      }
+    },
+    "word_07_a": {
+      "type": "word_audio",
+      "path": "words/front_07_word_speaker_a.wav",
+      "mime_type": "audio/wav",
+      "bytes": 63608,
+      "sha256": "0a7b052438ef0e0379e700c804bda4a7e0d5654da75d54c575a0943b3be4b053",
+      "course_symbols": [
+        "/e/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "已有·含原听审记录",
+      "duration_seconds": 0.6618,
+      "speaker_id": "speaker_a",
+      "source": {
+        "title_or_transcript": "bed",
+        "page": "https://commons.wikimedia.org/wiki/File:En-us-bed.ogg",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/14/En-us-bed.ogg",
+        "attribution": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes_zh": "交接版 WAV 原样复制；已与原始 OGG 解码结果逐样点比对。"
+      }
+    },
+    "word_07_b": {
+      "type": "word_audio",
+      "path": "words/front_07_word_speaker_b.wav",
+      "mime_type": "audio/wav",
+      "bytes": 67372,
+      "sha256": "8c9e0de4a318f6ad364d007ae77e21f396ecce51131e1261f45c24b2f8aaed2e",
+      "course_symbols": [
+        "/e/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 0.7013,
+      "speaker_id": "speaker_b",
+      "source": {
+        "title_or_transcript": "bed",
+        "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-bed.wav",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/LL-Q1860_%28eng%29-Grendelkhan-bed.wav",
+        "attribution": "Grendelkhan · Lingua Libre",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "更正源 WAV 的 RIFF 长度字段（少写 4 字节）；全部 PCM 字节保留，未重采样。"
+      }
+    },
+    "word_08_a": {
+      "type": "word_audio",
+      "path": "words/front_08_word_speaker_a.wav",
+      "mime_type": "audio/wav",
+      "bytes": 69182,
+      "sha256": "d63892c6fb882e33f9a43e6f3e4312b104e159e5886119fd532f6112e23e853e",
+      "course_symbols": [
+        "/e/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "已有·含原听审记录",
+      "duration_seconds": 0.7198,
+      "speaker_id": "speaker_a",
+      "source": {
+        "title_or_transcript": "pen",
+        "page": "https://commons.wikimedia.org/wiki/File:En-us-pen.ogg",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/En-us-pen.ogg",
+        "attribution": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes_zh": "交接版 WAV 原样复制；已与原始 OGG 解码结果逐样点比对。"
+      }
+    },
+    "word_08_b": {
+      "type": "word_audio",
+      "path": "words/front_08_word_speaker_b.wav",
+      "mime_type": "audio/wav",
+      "bytes": 73772,
+      "sha256": "5ad939a876ee543b431e7b0e8f2ff0f11dedae71042c17298debdf2555217fd1",
+      "course_symbols": [
+        "/e/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 0.768,
+      "speaker_id": "speaker_b",
+      "review_note_zh": "pen 与 pan 单独识别正确，少数混排互认；定版前对听。",
+      "source": {
+        "title_or_transcript": "pen",
+        "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-pen.wav",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/LL-Q1860_%28eng%29-Grendelkhan-pen.wav",
+        "attribution": "Grendelkhan · Lingua Libre",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "更正源 WAV 的 RIFF 长度字段（少写 4 字节）；全部 PCM 字节保留，未重采样。"
+      }
+    },
+    "word_09_a": {
+      "type": "word_audio",
+      "path": "words/front_09_word_speaker_a.wav",
+      "mime_type": "audio/wav",
+      "bytes": 68068,
+      "sha256": "d5431013092fa894dfebed260939dd345245971b6c4efe88b41fef0ef8e1426e",
+      "course_symbols": [
+        "/e/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "已有·含原听审记录",
+      "duration_seconds": 0.7082,
+      "speaker_id": "speaker_a",
+      "source": {
+        "title_or_transcript": "said",
+        "page": "https://commons.wikimedia.org/wiki/File:En-us-said.ogg",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/En-us-said.ogg",
+        "attribution": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes_zh": "交接版 WAV 原样复制；已与原始 OGG 解码结果逐样点比对。"
+      }
+    },
+    "word_09_b": {
+      "type": "word_audio",
+      "path": "words/front_09_word_speaker_b.wav",
+      "mime_type": "audio/wav",
+      "bytes": 68652,
+      "sha256": "bb60a4e3c875e2d4d52cd79990fd1313f6aebf935539c35f033432729184d6af",
+      "course_symbols": [
+        "/e/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 0.7147,
+      "speaker_id": "speaker_b",
+      "source": {
+        "title_or_transcript": "said",
+        "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-said.wav",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/e/e4/LL-Q1860_%28eng%29-Grendelkhan-said.wav",
+        "attribution": "Grendelkhan · Lingua Libre",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "更正源 WAV 的 RIFF 长度字段（少写 4 字节）；全部 PCM 字节保留，未重采样。"
+      }
+    },
+    "word_10_a": {
+      "type": "word_audio",
+      "path": "words/front_10_word_speaker_a.wav",
+      "mime_type": "audio/wav",
+      "bytes": 50234,
+      "sha256": "d95f0443f8a969f7384c33b12a9bb3eecfdbbc4a82a6d89f2168d024c6b250a8",
+      "course_symbols": [
+        "/æ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "已有·含原听审记录",
+      "duration_seconds": 0.5225,
+      "speaker_id": "speaker_a",
+      "source": {
+        "title_or_transcript": "cat",
+        "page": "https://commons.wikimedia.org/wiki/File:En-us-cat.ogg",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/En-us-cat.ogg",
+        "attribution": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes_zh": "交接版 WAV 原样复制；已与原始 OGG 解码结果逐样点比对。"
+      }
+    },
+    "word_10_b": {
+      "type": "word_audio",
+      "path": "words/front_10_word_speaker_b.wav",
+      "mime_type": "audio/wav",
+      "bytes": 60972,
+      "sha256": "20ae7f23d394cc9f0fc44b1c7cf82b1581836cf664f3dfc7754bf04941384258",
+      "course_symbols": [
+        "/æ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 0.6347,
+      "speaker_id": "speaker_b",
+      "review_note_zh": "孤词自动转写偶作 can’t，多组混测为 cat；定版前复听。",
+      "source": {
+        "title_or_transcript": "cat",
+        "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-cat.wav",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/75/LL-Q1860_%28eng%29-Grendelkhan-cat.wav",
+        "attribution": "Grendelkhan · Lingua Libre",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "更正源 WAV 的 RIFF 长度字段（少写 4 字节）；全部 PCM 字节保留，未重采样。"
+      }
+    },
+    "word_11_a": {
+      "type": "word_audio",
+      "path": "words/front_11_word_speaker_a.wav",
+      "mime_type": "audio/wav",
+      "bytes": 64724,
+      "sha256": "728a0fd2afb75a65de8ec77b5a7129c5b898b7292b5f37b9803b8f189b1b6f5f",
+      "course_symbols": [
+        "/æ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "已有·含原听审记录",
+      "duration_seconds": 0.6734,
+      "speaker_id": "speaker_a",
+      "source": {
+        "title_or_transcript": "hat",
+        "page": "https://commons.wikimedia.org/wiki/File:En-us-hat.ogg",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/En-us-hat.ogg",
+        "attribution": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes_zh": "交接版 WAV 原样复制；已与原始 OGG 解码结果逐样点比对。"
+      }
+    },
+    "word_11_b": {
+      "type": "word_audio",
+      "path": "words/front_11_word_speaker_b.wav",
+      "mime_type": "audio/wav",
+      "bytes": 63020,
+      "sha256": "1077c45b5e48ecd4fd0921c18d34cdbdcbed12e921119937e835a00c11c124b2",
+      "course_symbols": [
+        "/æ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 0.656,
+      "speaker_id": "speaker_b",
+      "source": {
+        "title_or_transcript": "hat",
+        "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-hat.wav",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/LL-Q1860_%28eng%29-Grendelkhan-hat.wav",
+        "attribution": "Grendelkhan · Lingua Libre",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "更正源 WAV 的 RIFF 长度字段（少写 4 字节）；全部 PCM 字节保留，未重采样。"
+      }
+    },
+    "word_12_a": {
+      "type": "word_audio",
+      "path": "review/front_12_word_speaker_a.wav",
+      "mime_type": "audio/wav",
+      "bytes": 86478,
+      "sha256": "bd4afe0ec014b8bcf878bbff3aa4e80e9ead3fb7fd1d1a554c4205cafff58bdb",
+      "course_symbols": [
+        "/æ/"
+      ],
+      "use": "review_only",
+      "qa_status_zh": "待专项听审",
+      "duration_seconds": 0.9,
+      "speaker_id": "speaker_a",
+      "review_note_zh": "专项复听：与 A 的 pen 对照。来源标 pan，多次自动转写为 pan、pen 或 Pam。",
+      "source": {
+        "title_or_transcript": "pan",
+        "page": "https://commons.wikimedia.org/wiki/File:En-us-pan.ogg",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/En-us-pan.ogg",
+        "attribution": "Dvortygirl",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "changes_zh": "原始 OGG 解码为 WAV，重采样为 48 kHz，去除非音频标签，保留完整语音。"
+      }
+    },
+    "word_12_b": {
+      "type": "word_audio",
+      "path": "words/front_12_word_speaker_b.wav",
+      "mime_type": "audio/wav",
+      "bytes": 80684,
+      "sha256": "e596721b61dbfaf38bcc578ed63f9e5dbd3f1413d29a922444a59484c0ce6ccc",
+      "course_symbols": [
+        "/æ/"
+      ],
+      "use": "integration",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 0.84,
+      "speaker_id": "speaker_b",
+      "review_note_zh": "pan 与 pen 单独识别正确，少数混排互认；定版前对听。",
+      "source": {
+        "title_or_transcript": "pan",
+        "page": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Grendelkhan-pan.wav",
+        "media_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/LL-Q1860_%28eng%29-Grendelkhan-pan.wav",
+        "attribution": "Grendelkhan · Lingua Libre",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "changes_zh": "更正源 WAV 的 RIFF 长度字段（少写 4 字节）；全部 PCM 字节保留，未重采样。"
+      }
+    },
+    "qa_01_answer": {
+      "type": "answer_audio",
+      "path": "expression/front_qa_01_answer.mp3",
+      "mime_type": "audio/mpeg",
+      "bytes": 13934,
+      "sha256": "945cbeda324fccdbc01c79d769dc4b995d8bd4f86f6f917d86eb4a61dc11e5d6",
+      "course_symbols": [
+        "/e/",
+        "/ɪ/"
+      ],
+      "use": "preview",
+      "qa_status_zh": "新增·已核文件与词项",
+      "duration_seconds": 1.202,
+      "speaker_id": "expression_speaker_01",
+      "source": {
+        "title_or_transcript": "Yes, it is.",
+        "page": "https://tatoeba.org/en/sentences/show/6608046",
+        "media_url": "https://api.tatoeba.org/v1/audios/1152954/file",
+        "attribution": "Them · Tatoeba",
+        "attribution_url": "https://tatoeba.org/user/profile/Them",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text_credit": "MaryJ · CC BY 2.0 FR · https://creativecommons.org/licenses/by/2.0/fr/",
+        "changes_zh": "保留原始 MP3，未转码。说话人标识仅对应这条表达录音。"
+      }
+    },
+    "alt_sentence_01": {
+      "type": "sentence_audio",
+      "path": "alternatives/front_sentence_01.mp3",
+      "mime_type": "audio/mpeg",
+      "bytes": 11334,
+      "sha256": "568a928fcb73e4362988339a8a7cdf53b4f07453f3c72f6efaaca1a85389f729",
+      "course_symbols": [
+        "/iː/"
+      ],
+      "use": "preview",
+      "qa_status_zh": "替代候选·待选",
+      "duration_seconds": 0.914,
+      "speaker_id": "expression_speaker_01",
+      "source": {
+        "title_or_transcript": "She drinks water.",
+        "page": "https://tatoeba.org/en/sentences/show/9189228",
+        "media_url": "https://api.tatoeba.org/v1/audios/1129448/file",
+        "attribution": "Them",
+        "attribution_url": "https://tatoeba.org/user/profile/Them",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text_credit": "DJ_Saidez · CC BY 2.0 FR · https://creativecommons.org/licenses/by/2.0/fr/",
+        "changes_zh": "保留发布的音频文件，重命名。"
+      }
+    },
+    "alt_sentence_02": {
+      "type": "sentence_audio",
+      "path": "alternatives/front_sentence_02.wav",
+      "mime_type": "audio/wav",
+      "bytes": 94124,
+      "sha256": "c121b9f5c958bf9727917c790b5cc40d3ba74fa7da29bf96140401fd66c46303",
+      "course_symbols": [
+        "/ɪ/"
+      ],
+      "use": "preview",
+      "qa_status_zh": "替代候选·待选",
+      "duration_seconds": 0.98,
+      "speaker_id": "voa_caty",
+      "source": {
+        "title_or_transcript": "Let's sit!",
+        "page": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-15-i-love-people-watching/3343720.html",
+        "media_url": "https://voa-audio.voanews.eu/vle/2016/05/31/b08ceeac-8274-4e2d-b678-2cd30ba31f4f_hq.mp3?download=1",
+        "attribution": "VOA Learning English（Caty，剧中角色 Ms. Weaver）",
+        "attribution_url": "https://learningenglish.voanews.com/",
+        "license": "VOA 独家制作的公共领域素材；使用须署名 VOA Learning English",
+        "license_url": "https://learningenglish.voanews.com/p/6861.html",
+        "text_credit": "VOA Learning English · VOA 独家制作的公共领域文本 · https://learningenglish.voanews.com/p/6861.html",
+        "changes_zh": "第15课官方会话音轨 151.710–152.690 秒；精确取样、48 kHz/16 位单声道、线性电平调整 -0.89 dB。"
+      }
+    },
+    "alt_sentence_03": {
+      "type": "sentence_audio",
+      "path": "alternatives/front_sentence_03.mp3",
+      "mime_type": "audio/mpeg",
+      "bytes": 16962,
+      "sha256": "b8c03c58c611117eff493cd772645cddf7731b0c6f49e6cf1d1208a1737d7a3a",
+      "course_symbols": [
+        "/e/"
+      ],
+      "use": "preview",
+      "qa_status_zh": "替代候选·待选",
+      "duration_seconds": 1.541,
+      "speaker_id": "expression_speaker_01",
+      "source": {
+        "title_or_transcript": "Pass me the red pen.",
+        "page": "https://tatoeba.org/en/sentences/show/7633643",
+        "media_url": "https://api.tatoeba.org/v1/audios/1152957/file",
+        "attribution": "Them",
+        "attribution_url": "https://tatoeba.org/user/profile/Them",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text_credit": "kaesekaiser · CC BY 2.0 FR · https://creativecommons.org/licenses/by/2.0/fr/",
+        "changes_zh": "保留发布的音频文件，重命名。"
+      }
+    },
+    "alt_sentence_04": {
+      "type": "sentence_audio",
+      "path": "alternatives/front_sentence_04.mp3",
+      "mime_type": "audio/mpeg",
+      "bytes": 17170,
+      "sha256": "c7fe9921ab6c924eebbf7ddf9ad0a4159d5703f52ec3c6c0bb68a66145e775af",
+      "course_symbols": [
+        "/æ/"
+      ],
+      "use": "preview",
+      "qa_status_zh": "替代候选·待选",
+      "duration_seconds": 1.463,
+      "speaker_id": "expression_speaker_01",
+      "source": {
+        "title_or_transcript": "I am a cat.",
+        "page": "https://tatoeba.org/en/sentences/show/2068388",
+        "media_url": "https://api.tatoeba.org/v1/audios/1158672/file",
+        "attribution": "Them",
+        "attribution_url": "https://tatoeba.org/user/profile/Them",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text_credit": "shekitten · CC BY 2.0 FR · https://creativecommons.org/licenses/by/2.0/fr/",
+        "changes_zh": "保留发布的音频文件，重命名。"
+      }
+    },
+    "alt_qa_01_question": {
+      "type": "question_audio",
+      "path": "alternatives/front_qa_01_question.wav",
+      "mime_type": "audio/wav",
+      "bytes": 127224,
+      "sha256": "8ad9f90ddd0ff16c87cc44679a8afe784da0185249c297e253338f085f3bceef",
+      "course_symbols": [
+        "/e/"
+      ],
+      "use": "preview",
+      "qa_status_zh": "替代候选·待选",
+      "duration_seconds": 1.44,
+      "speaker_id": "voa_marsha",
+      "source": {
+        "title_or_transcript": "Do you have a pen?",
+        "page": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html",
+        "media_url": "https://voa-audio.voanews.eu/vle/2016/02/26/af0324f6-67c5-4c0c-ab42-abb0cd33817c_hq.mp3?download=1",
+        "attribution": "VOA Learning English",
+        "attribution_url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html",
+        "license": "VOA 独家制作内容的公共领域条款，第三方组件与商标另计",
+        "license_url": "https://learningenglish.voanews.com/p/6021.html",
+        "text_credit": "VOA Learning English · VOA 独家制作内容的公共领域条款，第三方组件与商标另计 · https://learningenglish.voanews.com/p/6021.html",
+        "changes_zh": "从官方原始对话在句间截取，去除前置称呼 Anna，立体声混至单声道。"
+      }
+    },
+    "alt_qa_01_answer": {
+      "type": "answer_audio",
+      "path": "alternatives/front_qa_01_answer.wav",
+      "mime_type": "audio/wav",
+      "bytes": 227772,
+      "sha256": "efe50f0b7d089f8930fef767dc4ed7d9c21476f2ed32204956d76888a938b38c",
+      "course_symbols": [
+        "/e/"
+      ],
+      "use": "preview",
+      "qa_status_zh": "替代候选·待选",
+      "duration_seconds": 2.58,
+      "speaker_id": "voa_anna",
+      "source": {
+        "title_or_transcript": "Yes. I have a pen in my bag.",
+        "page": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html",
+        "media_url": "https://voa-audio.voanews.eu/vle/2016/02/26/af0324f6-67c5-4c0c-ab42-abb0cd33817c_hq.mp3?download=1",
+        "attribution": "VOA Learning English",
+        "attribution_url": "https://learningenglish.voanews.com/a/lets-learn-english-lesson-4/3168920.html",
+        "license": "VOA 独家制作内容的公共领域条款，第三方组件与商标另计",
+        "license_url": "https://learningenglish.voanews.com/p/6021.html",
+        "text_credit": "VOA Learning English · VOA 独家制作内容的公共领域条款，第三方组件与商标另计 · https://learningenglish.voanews.com/p/6021.html",
+        "changes_zh": "保留 Anna 的完整一轮回答，句间截取，立体声混至单声道。"
+      }
+    },
+    "alt_qa_02_question": {
+      "type": "question_audio",
+      "path": "alternatives/front_qa_02_question.wav",
+      "mime_type": "audio/wav",
+      "bytes": 154642,
+      "sha256": "8b7dbabf0ae5691404d4ac92762c79f719871cd039662d9f219575ccc8749bbe",
+      "course_symbols": [
+        "/ɪ/"
+      ],
+      "use": "preview",
+      "qa_status_zh": "替代候选·待选",
+      "duration_seconds": 1.7502,
+      "speaker_id": "expression_speaker_02",
+      "source": {
+        "title_or_transcript": "What's this here?",
+        "page": "https://tatoeba.org/en/sentences/show/12901582",
+        "media_url": "https://api.tatoeba.org/v1/audios/1247821/file",
+        "attribution": "rul",
+        "attribution_url": "https://tatoeba.org/user/profile/rul",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text_credit": "rul · CC BY 2.0 FR · https://creativecommons.org/licenses/by/2.0/fr/",
+        "changes_zh": "MP3 浮点解码后整体降低 2 dB，以源 44.1 kHz 导出 PCM 16 位单声道 WAV；保留完整原句。"
+      }
+    },
+    "alt_qa_02_answer": {
+      "type": "answer_audio",
+      "path": "alternatives/front_qa_02_answer.wav",
+      "mime_type": "audio/wav",
+      "bytes": 191506,
+      "sha256": "7441cef6eb72759c857dcfd0331d66c142907c1925e2cc5930db63c3fff1a360",
+      "course_symbols": [
+        "/æ/"
+      ],
+      "use": "preview",
+      "qa_status_zh": "替代候选·待选",
+      "duration_seconds": 2.1682,
+      "speaker_id": "expression_speaker_02",
+      "source": {
+        "title_or_transcript": "It's a black cat.",
+        "page": "https://tatoeba.org/en/sentences/show/12936287",
+        "media_url": "https://api.tatoeba.org/v1/audios/1247842/file",
+        "attribution": "rul",
+        "attribution_url": "https://tatoeba.org/user/profile/rul",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "text_credit": "rul · CC BY 2.0 FR · https://creativecommons.org/licenses/by/2.0/fr/",
+        "changes_zh": "MP3 浮点解码后整体降低 2 dB，以源 44.1 kHz 导出 PCM 16 位单声道 WAV；保留完整原句。"
+      }
+    }
+  },
+  "listening_items": [
+    {
+      "id": "v01a",
+      "stage": "practice",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_01_a",
+      "options": [
+        "/ɪ/",
+        "/iː/"
+      ],
+      "answer": "/iː/"
+    },
+    {
+      "id": "v01b",
+      "stage": "retest",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_01_b",
+      "options": [
+        "/iː/",
+        "/ɪ/"
+      ],
+      "answer": "/iː/"
+    },
+    {
+      "id": "v02a",
+      "stage": "practice",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_02_a",
+      "options": [
+        "/iː/",
+        "/ɪ/"
+      ],
+      "answer": "/iː/"
+    },
+    {
+      "id": "v02b",
+      "stage": "retest",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_02_b",
+      "options": [
+        "/ɪ/",
+        "/iː/"
+      ],
+      "answer": "/iː/"
+    },
+    {
+      "id": "v03a",
+      "stage": "practice",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_03_a",
+      "options": [
+        "/ɪ/",
+        "/iː/"
+      ],
+      "answer": "/iː/"
+    },
+    {
+      "id": "v03b",
+      "stage": "retest",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_03_b",
+      "options": [
+        "/iː/",
+        "/ɪ/"
+      ],
+      "answer": "/iː/"
+    },
+    {
+      "id": "v04a",
+      "stage": "practice",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_04_a",
+      "options": [
+        "/ɪ/",
+        "/iː/"
+      ],
+      "answer": "/ɪ/"
+    },
+    {
+      "id": "v04b",
+      "stage": "retest",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_04_b",
+      "options": [
+        "/iː/",
+        "/ɪ/"
+      ],
+      "answer": "/ɪ/"
+    },
+    {
+      "id": "v05a",
+      "stage": "practice",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_05_a",
+      "options": [
+        "/iː/",
+        "/ɪ/"
+      ],
+      "answer": "/ɪ/"
+    },
+    {
+      "id": "v05b",
+      "stage": "retest",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_05_b",
+      "options": [
+        "/ɪ/",
+        "/iː/"
+      ],
+      "answer": "/ɪ/"
+    },
+    {
+      "id": "v06a",
+      "stage": "practice",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_06_a",
+      "options": [
+        "/ɪ/",
+        "/iː/"
+      ],
+      "answer": "/ɪ/"
+    },
+    {
+      "id": "v06b",
+      "stage": "retest",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_06_b",
+      "options": [
+        "/iː/",
+        "/ɪ/"
+      ],
+      "answer": "/ɪ/"
+    },
+    {
+      "id": "v07a",
+      "stage": "practice",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_07_a",
+      "options": [
+        "/æ/",
+        "/e/"
+      ],
+      "answer": "/e/"
+    },
+    {
+      "id": "v07b",
+      "stage": "retest",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_07_b",
+      "options": [
+        "/e/",
+        "/æ/"
+      ],
+      "answer": "/e/"
+    },
+    {
+      "id": "v08a",
+      "stage": "practice",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_08_a",
+      "options": [
+        "/e/",
+        "/æ/"
+      ],
+      "answer": "/e/"
+    },
+    {
+      "id": "v08b",
+      "stage": "retest",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_08_b",
+      "options": [
+        "/æ/",
+        "/e/"
+      ],
+      "answer": "/e/"
+    },
+    {
+      "id": "v09a",
+      "stage": "practice",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_09_a",
+      "options": [
+        "/æ/",
+        "/e/"
+      ],
+      "answer": "/e/"
+    },
+    {
+      "id": "v09b",
+      "stage": "retest",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_09_b",
+      "options": [
+        "/e/",
+        "/æ/"
+      ],
+      "answer": "/e/"
+    },
+    {
+      "id": "v10a",
+      "stage": "practice",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_10_a",
+      "options": [
+        "/æ/",
+        "/e/"
+      ],
+      "answer": "/æ/"
+    },
+    {
+      "id": "v10b",
+      "stage": "retest",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_10_b",
+      "options": [
+        "/e/",
+        "/æ/"
+      ],
+      "answer": "/æ/"
+    },
+    {
+      "id": "v11a",
+      "stage": "practice",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_11_a",
+      "options": [
+        "/e/",
+        "/æ/"
+      ],
+      "answer": "/æ/"
+    },
+    {
+      "id": "v11b",
+      "stage": "retest",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_11_b",
+      "options": [
+        "/æ/",
+        "/e/"
+      ],
+      "answer": "/æ/"
+    },
+    {
+      "id": "v12b",
+      "stage": "retest",
+      "type": "vowel_choice",
+      "prompt_zh": "听录音，选择单词中的目标元音。",
+      "audio_asset_id": "word_12_b",
+      "options": [
+        "/e/",
+        "/æ/"
+      ],
+      "answer": "/æ/"
+    },
+    {
+      "id": "p1_01a",
+      "stage": "practice",
+      "type": "word_choice",
+      "prompt_zh": "听录音，选择听到的单词。",
+      "audio_asset_id": "word_01_a",
+      "options": [
+        "sheep",
+        "ship"
+      ],
+      "answer": "sheep"
+    },
+    {
+      "id": "p1_01b",
+      "stage": "retest",
+      "type": "word_choice",
+      "prompt_zh": "听录音，选择听到的单词。",
+      "audio_asset_id": "word_01_b",
+      "options": [
+        "ship",
+        "sheep"
+      ],
+      "answer": "sheep"
+    },
+    {
+      "id": "p1_04a",
+      "stage": "practice",
+      "type": "word_choice",
+      "prompt_zh": "听录音，选择听到的单词。",
+      "audio_asset_id": "word_04_a",
+      "options": [
+        "sheep",
+        "ship"
+      ],
+      "answer": "ship"
+    },
+    {
+      "id": "p1_04b",
+      "stage": "retest",
+      "type": "word_choice",
+      "prompt_zh": "听录音，选择听到的单词。",
+      "audio_asset_id": "word_04_b",
+      "options": [
+        "ship",
+        "sheep"
+      ],
+      "answer": "ship"
+    },
+    {
+      "id": "p2_02a",
+      "stage": "practice",
+      "type": "word_choice",
+      "prompt_zh": "听录音，选择听到的单词。",
+      "audio_asset_id": "word_02_a",
+      "options": [
+        "sit",
+        "seat"
+      ],
+      "answer": "seat"
+    },
+    {
+      "id": "p2_02b",
+      "stage": "retest",
+      "type": "word_choice",
+      "prompt_zh": "听录音，选择听到的单词。",
+      "audio_asset_id": "word_02_b",
+      "options": [
+        "seat",
+        "sit"
+      ],
+      "answer": "seat"
+    },
+    {
+      "id": "p2_05a",
+      "stage": "practice",
+      "type": "word_choice",
+      "prompt_zh": "听录音，选择听到的单词。",
+      "audio_asset_id": "word_05_a",
+      "options": [
+        "sit",
+        "seat"
+      ],
+      "answer": "sit"
+    },
+    {
+      "id": "p2_05b",
+      "stage": "retest",
+      "type": "word_choice",
+      "prompt_zh": "听录音，选择听到的单词。",
+      "audio_asset_id": "word_05_b",
+      "options": [
+        "seat",
+        "sit"
+      ],
+      "answer": "sit"
+    },
+    {
+      "id": "p3_08b",
+      "stage": "retest",
+      "type": "word_choice",
+      "prompt_zh": "听录音，选择听到的单词。",
+      "audio_asset_id": "word_08_b",
+      "options": [
+        "pen",
+        "pan"
+      ],
+      "answer": "pen"
+    },
+    {
+      "id": "p3_12b",
+      "stage": "retest",
+      "type": "word_choice",
+      "prompt_zh": "听录音，选择听到的单词。",
+      "audio_asset_id": "word_12_b",
+      "options": [
+        "pan",
+        "pen"
+      ],
+      "answer": "pan"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "sentence_01",
+      "selected_variant": null,
+      "demo_variant": "alternative",
+      "original": {
+        "text": "I see a sheep.",
+        "meaning_zh": "我看见一只绵羊。",
+        "ipa_us": "/aɪ si ə ʃip/",
+        "target_symbols": [
+          "/iː/"
+        ],
+        "target_words": [
+          "sheep"
+        ],
+        "target_graphemes": [
+          "ee"
+        ],
+        "target_mapping_zh": "sheep (ee) → /iː/",
+        "audio_asset_id": null,
+        "audio_status": "missing",
+        "preteach_zh": "I; see; a"
+      },
+      "alternative": {
+        "text": "She drinks water.",
+        "meaning_zh": "她喝水。",
+        "target_symbols": [
+          "/iː/"
+        ],
+        "target_words": [
+          "she"
+        ],
+        "target_graphemes": [
+          "e"
+        ],
+        "audio_asset_id": "alt_sentence_01",
+        "audio_status": "available",
+        "preteach_zh": "drinks、water"
+      }
+    },
+    {
+      "id": "sentence_02",
+      "selected_variant": null,
+      "demo_variant": "alternative",
+      "original": {
+        "text": "Sit in this seat.",
+        "meaning_zh": "坐在这个座位上。",
+        "ipa_us": "/sɪt ɪn ðɪs sit/",
+        "target_symbols": [
+          "/ɪ/"
+        ],
+        "target_words": [
+          "sit"
+        ],
+        "target_graphemes": [
+          "i"
+        ],
+        "target_mapping_zh": "sit (i) → /ɪ/",
+        "audio_asset_id": null,
+        "audio_status": "missing",
+        "preteach_zh": "in; this; imperative sentence"
+      },
+      "alternative": {
+        "text": "Let's sit!",
+        "meaning_zh": "我们坐下吧！",
+        "target_symbols": [
+          "/ɪ/"
+        ],
+        "target_words": [
+          "sit"
+        ],
+        "target_graphemes": [
+          "i"
+        ],
+        "audio_asset_id": "alt_sentence_02",
+        "audio_status": "available",
+        "preteach_zh": "let’s（我们……吧）"
+      }
+    },
+    {
+      "id": "sentence_03",
+      "selected_variant": null,
+      "demo_variant": "alternative",
+      "original": {
+        "text": "The pen is red.",
+        "meaning_zh": "这支笔是红色的。",
+        "ipa_us": "/ðə pɛn ɪz rɛd/",
+        "target_symbols": [
+          "/e/"
+        ],
+        "target_words": [
+          "pen"
+        ],
+        "target_graphemes": [
+          "e"
+        ],
+        "target_mapping_zh": "pen (e) → /e/",
+        "audio_asset_id": null,
+        "audio_status": "missing",
+        "preteach_zh": "the; is; red"
+      },
+      "alternative": {
+        "text": "Pass me the red pen.",
+        "meaning_zh": "把那支红笔递给我。",
+        "target_symbols": [
+          "/e/"
+        ],
+        "target_words": [
+          "pen"
+        ],
+        "target_graphemes": [
+          "e"
+        ],
+        "audio_asset_id": "alt_sentence_03",
+        "audio_status": "available",
+        "preteach_zh": "pass、me、the、red"
+      }
+    },
+    {
+      "id": "sentence_04",
+      "selected_variant": null,
+      "demo_variant": "alternative",
+      "original": {
+        "text": "I have a cat.",
+        "meaning_zh": "我养了一只猫。",
+        "ipa_us": "/aɪ hæv ə kæt/",
+        "target_symbols": [
+          "/æ/"
+        ],
+        "target_words": [
+          "cat"
+        ],
+        "target_graphemes": [
+          "a"
+        ],
+        "target_mapping_zh": "cat (a) → /æ/",
+        "audio_asset_id": null,
+        "audio_status": "missing",
+        "preteach_zh": "I; have; a"
+      },
+      "alternative": {
+        "text": "I am a cat.",
+        "meaning_zh": "我是一只猫。",
+        "target_symbols": [
+          "/æ/"
+        ],
+        "target_words": [
+          "cat"
+        ],
+        "target_graphemes": [
+          "a"
+        ],
+        "audio_asset_id": "alt_sentence_04",
+        "audio_status": "available",
+        "preteach_zh": "I、am、a；适合猫角色自述。"
+      }
+    }
+  ],
+  "qa_pairs": [
+    {
+      "id": "qa_01",
+      "selected_variant": null,
+      "demo_variant": "alternative",
+      "original": {
+        "question": {
+          "text": "Is this a sheep?",
+          "meaning_zh": "这是一只绵羊吗？",
+          "ipa_us": "/ɪz ðɪs ə ʃip/",
+          "target_symbols": [
+            "/iː/",
+            "/ɪ/"
+          ],
+          "target_words": [
+            "sheep",
+            "is",
+            "this"
+          ],
+          "target_graphemes": [
+            "ee",
+            "i",
+            "i"
+          ],
+          "target_mapping_zh": "sheep (ee) → /iː/；Is (I)、this (i) → /ɪ/",
+          "audio_asset_id": null,
+          "audio_status": "missing",
+          "preteach_zh": "is; this; a; question intonation"
+        },
+        "answer": {
+          "text": "Yes, it is.",
+          "meaning_zh": "是的。",
+          "ipa_us": "/jɛs ɪt ɪz/",
+          "target_symbols": [
+            "/e/",
+            "/ɪ/"
+          ],
+          "target_words": [
+            "yes",
+            "it"
+          ],
+          "target_graphemes": [
+            "e",
+            "i"
+          ],
+          "target_mapping_zh": "Yes (e) → /e/；it (i) → /ɪ/",
+          "audio_asset_id": "qa_01_answer",
+          "audio_status": "available",
+          "preteach_zh": "yes; it; is"
+        }
+      },
+      "alternative": {
+        "question": {
+          "text": "Do you have a pen?",
+          "meaning_zh": "你有一支笔吗？",
+          "target_symbols": [
+            "/e/"
+          ],
+          "target_words": [
+            "pen"
+          ],
+          "target_graphemes": [
+            "e"
+          ],
+          "audio_asset_id": "alt_qa_01_question",
+          "audio_status": "available",
+          "preteach_zh": "复用 pen，预教 Do you have…?（你有……吗？）。"
+        },
+        "answer": {
+          "text": "Yes. I have a pen in my bag.",
+          "meaning_zh": "有。我的包里有一支笔。",
+          "target_symbols": [
+            "/e/"
+          ],
+          "target_words": [
+            "pen"
+          ],
+          "target_graphemes": [
+            "e"
+          ],
+          "audio_asset_id": "alt_qa_01_answer",
+          "audio_status": "available",
+          "preteach_zh": "复用 pen，预教 my bag（我的包）；是一轮完整回答。"
+        }
+      }
+    },
+    {
+      "id": "qa_02",
+      "selected_variant": null,
+      "demo_variant": "alternative",
+      "original": {
+        "question": {
+          "text": "Where is the cat?",
+          "meaning_zh": "猫在哪里？",
+          "ipa_us": "/wɛɹ ɪz ðə kæt/",
+          "target_symbols": [
+            "/æ/"
+          ],
+          "target_words": [
+            "cat"
+          ],
+          "target_graphemes": [
+            "a"
+          ],
+          "target_mapping_zh": "cat (a) → /æ/",
+          "audio_asset_id": null,
+          "audio_status": "missing",
+          "preteach_zh": "where; is; the"
+        },
+        "answer": {
+          "text": "The cat is on the bed.",
+          "meaning_zh": "猫在床上。",
+          "ipa_us": "/ðə kæt ɪz ɑn ðə bɛd/",
+          "target_symbols": [
+            "/æ/",
+            "/e/"
+          ],
+          "target_words": [
+            "cat",
+            "bed"
+          ],
+          "target_graphemes": [
+            "a",
+            "e"
+          ],
+          "target_mapping_zh": "cat (a) → /æ/；bed (e) → /e/",
+          "audio_asset_id": null,
+          "audio_status": "missing",
+          "preteach_zh": "the; is; on"
+        }
+      },
+      "alternative": {
+        "question": {
+          "text": "What's this here?",
+          "meaning_zh": "这儿的这个是什么？",
+          "target_symbols": [
+            "/ɪ/"
+          ],
+          "target_words": [
+            "this"
+          ],
+          "target_graphemes": [
+            "i"
+          ],
+          "audio_asset_id": "alt_qa_02_question",
+          "audio_status": "available",
+          "preteach_zh": "预教 here（这里）、what’s（what is）；边指边问。"
+        },
+        "answer": {
+          "text": "It's a black cat.",
+          "meaning_zh": "这是一只黑猫。",
+          "target_symbols": [
+            "/æ/"
+          ],
+          "target_words": [
+            "black",
+            "cat"
+          ],
+          "target_graphemes": [
+            "a",
+            "a"
+          ],
+          "audio_asset_id": "alt_qa_02_answer",
+          "audio_status": "available",
+          "preteach_zh": "cat 是本组例词，预教 black（黑色的）。"
+        }
+      }
+    }
+  ]
+}
