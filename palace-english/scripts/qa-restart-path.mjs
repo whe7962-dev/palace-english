@@ -4,6 +4,8 @@
  * Project-local profile only. Does not read or write the user's Chrome
  * profile or their formal learning progress.
  */
+import assert from 'node:assert/strict';
+import { seedSilentRecordings } from './qa-recording-fixtures.mjs';
 import { isolatedBrowser, waitForCheck } from './isolated-browser.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -145,67 +147,6 @@ const SEED_PROGRESS = {
   updatedAt: '2026-11-23T00:00:00.000Z',
 };
 
-const SEED_AND_RECORD_JS = `async function seedQaRecording() {
-  function makeToneWav() {
-    const sampleRate = 16000;
-    const n = Math.floor(sampleRate * 0.4);
-    const buffer = new ArrayBuffer(44 + n * 2);
-    const view = new DataView(buffer);
-    const write = (offset, str) => {
-      for (let i = 0; i < str.length; i += 1) view.setUint8(offset + i, str.charCodeAt(i));
-    };
-    write(0, 'RIFF');
-    view.setUint32(4, 36 + n * 2, true);
-    write(8, 'WAVE');
-    write(12, 'fmt ');
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, 1, true);
-    view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * 2, true);
-    view.setUint16(32, 2, true);
-    view.setUint16(34, 16, true);
-    write(36, 'data');
-    view.setUint32(40, n * 2, true);
-    for (let i = 0; i < n; i += 1) {
-      const s = Math.sin((2 * Math.PI * 440 * i) / sampleRate);
-      view.setInt16(44 + i * 2, s * 0.35 * 32767, true);
-    }
-    return new Blob([buffer], { type: 'audio/wav' });
-  }
-  const blob = makeToneWav();
-  await new Promise((resolve, reject) => {
-    const request = indexedDB.open('palace-english-recordings', 1);
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains('recordings')) {
-        const store = db.createObjectStore('recordings', { keyPath: 'id' });
-        store.createIndex('by-item', 'itemId', { unique: false });
-        store.createIndex('by-unit', 'unitId', { unique: false });
-      }
-    };
-    request.onerror = () => reject(request.error);
-    request.onsuccess = () => {
-      const db = request.result;
-      const tx = db.transaction('recordings', 'readwrite');
-      tx.objectStore('recordings').put({
-        id: 'qa-test-tone-1',
-        unitId: 'front-vowels-1',
-        itemId: 'qa-test-tone',
-        createdAt: '2026-11-23T00:00:00.000Z',
-        mimeType: 'audio/wav',
-        blob,
-      });
-      tx.oncomplete = () => {
-        db.close();
-        resolve(true);
-      };
-      tx.onerror = () => reject(tx.error);
-    };
-  });
-  return true;
-}`;
-
 async function main() {
   await mkdir(OUT, { recursive: true });
   const report = {
@@ -230,6 +171,9 @@ async function main() {
     const cdp = new Cdp(ws);
     await cdp.send('Runtime.enable');
     await cdp.send('Page.enable');
+    await cdp.send('Page.addScriptToEvaluateOnNewDocument', {source:`if(navigator.mediaDevices){
+      navigator.mediaDevices.getUserMedia=async()=>{throw Error('Real microphone disabled in QA')};
+    }`});
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: 1280,
       height: 700,
@@ -289,11 +233,13 @@ async function main() {
 
     await cdp.evaluate(
       `(async () => {
-        ${SEED_AND_RECORD_JS}
         localStorage.setItem('palace-english.progress.v1', JSON.stringify(${JSON.stringify(SEED_PROGRESS)}));
         localStorage.setItem('unrelated-app-key', 'keep-me');
         localStorage.setItem('palace-english.recording-notice-acked.v1', 'yes');
-        await seedQaRecording();
+        await (${seedSilentRecordings})([{
+          id:'qa-test-tone-1', unitId:'front-vowels-1', itemId:'qa-test-tone',
+          createdAt:'2026-11-23T00:00:00.000Z'
+        }]);
         return true;
       })()`,
       true,
@@ -515,6 +461,8 @@ async function main() {
     if (!library.found) report.failed.push({ label: 'recording library missing after reset' });
     if (!item.found || !audio.found) {
       report.failed.push({ label: 'seeded test recording not visible after reset', item, audio });
+    } else if (!item.text.includes('旧版录音')) {
+      report.failed.push({ label: 'reset legacy take lacks its source label', item });
     }
 
     const deleteBtn = await inspect('[data-testid="delete-library-recording"]');
@@ -548,6 +496,54 @@ async function main() {
     if (afterReload.progress?.listening?.passed || afterReload.progress?.completedSteps?.length) {
       report.failed.push({ label: 'refresh restored old scores', snapshot: afterReload });
     }
+
+    // Give each learning mode its own saved take of the very same word.
+    const scopedRows = ['formal', 'lesson-preview'].map((scope, index) => ({
+      id: 'qa-sheep-' + scope, scope, unitId: 'front-vowels-1', itemId: 'word-sheep',
+      createdAt: index ? '2026-11-22T03:41:00.000Z' : '2026-11-22T01:31:00.000Z',
+    }));
+    await cdp.evaluate(`(async () => {
+      await (${seedSilentRecordings})(${JSON.stringify(scopedRows)});
+      localStorage.setItem('palace-english.progress.v1', JSON.stringify(${JSON.stringify(SEED_PROGRESS)}));
+    })()`, true);
+    await reloadLesson('[data-testid="shadowing-item-word-sheep"]');
+    async function reachAndClick(selector) {
+      await waitForCheck(async () => {
+        await cdp.evaluate(`document.querySelector(${JSON.stringify(selector)})?.scrollIntoView({block:'center'})`);
+        const b = await inspect(selector);
+        return b.found && b.hitOk && !b.disabled;
+      }, 'Control is not reachable: ' + selector);
+      const result = await click(selector, selector);
+      assert.ok(result.clicked, selector);
+    }
+    const card = '[data-testid="recorder-panel"] .item-card';
+    async function checkOnlyRecording(selector, expected, excluded) {
+      await waitForCheck(() => cdp.evaluate(`document.querySelector(${JSON.stringify(selector)})?.innerText.includes(${JSON.stringify(expected)})`), 'Missing recording ' + expected);
+      const text = await cdp.evaluate(`Array.from(document.querySelectorAll(${JSON.stringify(selector)}), el=>el.innerText)`);
+      assert.equal(text.length, 1, text.join(' / '));
+      assert.ok(!text[0].includes(excluded), 'Recording from other mode appeared');
+    }
+    await reachAndClick('[data-testid="shadowing-item-word-sheep"]');
+    await checkOnlyRecording(card, '09:31', '11:41');
+    await reachAndClick('[data-testid="companion-guide"]');
+    await reachAndClick('[data-testid="open-recordings"]');
+    await checkOnlyRecording('[data-testid="recording-item"]', '09:31', '11:41');
+    await reachAndClick('[data-testid="close-recordings"]');
+    await reachAndClick('[data-testid="start-experience-next"]'); // expression
+    await reachAndClick('[data-testid="experience-prev"]'); // shadowing, preview mode
+    await reachAndClick('[data-testid="shadowing-item-word-sheep"]');
+    await checkOnlyRecording(card, '11:41', '09:31');
+    await reachAndClick('[data-testid="companion-guide"]');
+    await reachAndClick('[data-testid="open-recordings"]');
+    await checkOnlyRecording('[data-testid="recording-item"]', '11:41', '09:31');
+    await reachAndClick('[data-testid="delete-library-recording"]');
+    await waitForCheck(() => cdp.evaluate('!document.querySelector("[data-testid=recording-item]")'), 'Deleted preview take stayed in library');
+    await reachAndClick('[data-testid="close-recordings"]');
+    await waitForCheck(() => cdp.evaluate(`!document.querySelector(${JSON.stringify(card)})`), 'Deleted preview take still playable on the word behind the library');
+    await reachAndClick('[data-testid="continue-learning"]');
+    await reachAndClick('[data-testid="shadowing-item-word-sheep"]');
+    await checkOnlyRecording(card, '09:31', '11:41');
+    report.steps.push({ label: '同词正式与基础体验录音在题内及录音册隔离，删除体验声音后正式录音保留' });
 
     report.consoleErrors = cdp.console.filter((item) => item.type === 'error' || item.type === 'warning');
     if (report.consoleErrors.length) {

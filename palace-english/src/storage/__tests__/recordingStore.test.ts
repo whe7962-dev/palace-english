@@ -1,11 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
 import { IDBObjectStore } from 'fake-indexeddb';
-import { deleteRecording, listRecordings, listRecordingsByUnit, saveRecording } from '../recordingStore';
+import {
+  CHALLENGE_PREVIEW_UNIT_ID, RECORDING_DB_NAME, RECORDING_STORE_NAME, deleteRecording, listRecordings,
+  listRecordingsByUnit, recordingScope, saveRecording,
+} from '../recordingStore';
 import { analyzeRecordingQuality } from '../../domain/recordingQuality';
 
 describe('本地录音存储与音量检查', () => {
   it('可以保存、列出和删除浏览器内的录音', async () => {
     const saved = await saveRecording({
+      scope: 'formal',
       unitId: 'front-vowels-1',
       itemId: 'word-see',
       mimeType: 'audio/webm',
@@ -20,12 +24,14 @@ describe('本地录音存储与音量检查', () => {
 
   it('按课程列出录音，重置进度的测试数据仍可被读取', async () => {
     const kept = await saveRecording({
+      scope: 'formal',
       unitId: 'front-vowels-1',
       itemId: 'qa-test-tone',
       mimeType: 'audio/wav',
       blob: new Blob(['tone'], { type: 'audio/wav' }),
     });
     const other = await saveRecording({
+      scope: 'formal',
       unitId: 'another-unit',
       itemId: 'other',
       mimeType: 'audio/wav',
@@ -41,7 +47,7 @@ describe('本地录音存储与音量检查', () => {
 
   it('写请求成功后事务被取消，会报告失败并保留原状态', async () => {
     const record = {
-      unitId: 'abort-test', itemId: 'rollback', mimeType: 'audio/webm',
+      scope: 'formal' as const, unitId: 'abort-test', itemId: 'rollback', mimeType: 'audio/webm',
       blob: new Blob(['synthetic']),
     };
     const proto = IDBObjectStore.prototype;
@@ -71,13 +77,42 @@ describe('本地录音存储与音量检查', () => {
   });
 
   it('相同条目编号分属不同课程时按课程返回，旧调用仍能列出两份', async () => {
-    const input = { itemId: 'shared-word', mimeType: 'audio/webm', blob: new Blob(['sample']) };
+    const input = { scope: 'formal' as const, itemId: 'shared-word', mimeType: 'audio/webm', blob: new Blob(['sample']) };
     const a = await saveRecording({ ...input, unitId: 'course-a' });
     const b = await saveRecording({ ...input, unitId: 'course-b' });
     expect((await listRecordings(input.itemId, 'course-a')).map((entry) => entry.id)).toEqual([a.id]);
     expect(await listRecordings(input.itemId)).toHaveLength(2);
     await deleteRecording(a.id);
     await deleteRecording(b.id);
+  });
+
+  it('保留没有来源标记的旧档，综合关专用库中的旧档按体验列出', async () => {
+    const itemId = 'same-word-in-all-modes';
+    const unitId = 'legacy-course';
+    const input = { itemId, unitId, mimeType: 'audio/webm', blob: new Blob(['sample']) };
+    const formal = await saveRecording({ ...input, scope: 'formal' });
+    const preview = await saveRecording({ ...input, scope: 'lesson-preview' });
+    const legacy = { ...input, id: 'legacy-sample', createdAt: new Date().toISOString() };
+    const challenge = { ...legacy, id: 'legacy-challenge', unitId: CHALLENGE_PREVIEW_UNIT_ID };
+    await new Promise<void>((resolve, reject) => {
+      const request = indexedDB.open(RECORDING_DB_NAME);
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        const tx = db.transaction(RECORDING_STORE_NAME, 'readwrite');
+        tx.objectStore(RECORDING_STORE_NAME).put(legacy);
+        tx.objectStore(RECORDING_STORE_NAME).put(challenge);
+        tx.oncomplete = () => { db.close(); resolve(); };
+        tx.onabort = () => { db.close(); reject(tx.error); };
+      };
+    });
+    expect((await listRecordings(itemId, unitId, 'formal')).map(r => r.id)).toEqual([formal.id]);
+    expect((await listRecordings(itemId, unitId, 'lesson-preview')).map(r => r.id)).toEqual([preview.id]);
+    expect((await listRecordings(itemId, unitId, 'legacy')).map(r => r.id)).toEqual([legacy.id]);
+    const oldChallenge = await listRecordings(itemId, CHALLENGE_PREVIEW_UNIT_ID, 'challenge-preview');
+    expect(oldChallenge.map(r => r.id)).toEqual([challenge.id]);
+    expect(recordingScope(oldChallenge[0])).toBe('challenge-preview');
+    expect((await listRecordingsByUnit(unitId)).map(recordingScope).sort()).toEqual(['formal', 'legacy', 'lesson-preview']);
   });
 
   it('过轻或过短只提示重录，不给出发音分数', () => {

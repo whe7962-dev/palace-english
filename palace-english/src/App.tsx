@@ -144,7 +144,8 @@ function FrontVowelLesson() {
           />
         ) : null}
         {recordingsOpen ? (
-          <RecordingLibrary unitId={manifest.id} onClose={() => setRecordingsOpen(false)} />
+          <RecordingLibrary unitId={manifest.id} scope={session.view.mode === 'preview' ? 'lesson-preview' : 'formal'}
+            onClose={() => setRecordingsOpen(false)} />
         ) : null}
       </div>
     </CourseActionsProvider>

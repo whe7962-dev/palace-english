@@ -6,6 +6,8 @@ import { buildTransferItems, buildReadingItems, TransferPrompt, MethodPrompt, Wo
 import { isMediaReady, type ListeningQuestion, type Phoneme } from '../../types/course';
 import { MediaSlot } from '../media/MediaSlot';
 import { RecorderPanel } from '../recording/RecorderPanel';
+import { CHALLENGE_PREVIEW_UNIT_ID } from '../../storage/recordingStore';
+import { ChallengeRecordingsButton } from '../recording/RecordingLibrary';
 import { QuestionNotebook } from '../notebook/QuestionNotebook';
 import { ChallengeMentor } from './ChallengeMentor';
 import type { NotebookOrigin } from '../../storage/questionNotebook';
@@ -84,7 +86,7 @@ function ReadPrompt({ phoneme, onNext, last }: { phoneme: Phoneme; onNext: () =>
       <MediaSlot media={phoneme.demoVideo} kind="video" title="本音视频待补" pendingHint="可先按口形和舌位提示练习。" compact />
     </details>
     <p>跟着提示读一次，录下后可在本机回听。</p>
-    <RecorderPanel unitId="front-vowels-challenge-preview" itemId={'preview-read-' + phoneme.id} />
+    <RecorderPanel unitId={CHALLENGE_PREVIEW_UNIT_ID} itemId={'preview-read-' + phoneme.id} scope="challenge-preview" />
     <div className="challenge-actions">
       <PrimaryButton onClick={onNext}>{last ? '继续听词写音标' : '下一个音'}</PrimaryButton>
       <span className="muted">可以跳过录音，本次体验不计分。</span>
@@ -200,7 +202,10 @@ export function ChallengePractice({ onExit }: { onExit: () => void }) {
       {stage === 3 && transfer[index] && <TransferPrompt key={index} item={transfer[index]} onNext={advance} nextLabel={nextLabel} />}
       {stage === 4 && methods[index] && <MethodPrompt key={index} phoneme={methods[index]} onNext={advance} nextLabel={nextLabel} />}
       {stage === 5 && reading[index] && <WordReadingPrompt key={index} item={reading[index]} onNext={advance} nextLabel={nextLabel} />}
-    </> : <p>本轮六项体验已结束。返回课程可以接着正式学习。</p>}
+    </> : <>
+      <p>本轮六项体验已结束。返回课程可以接着正式学习。</p>
+      <ChallengeRecordingsButton />
+    </>}
     <ChallengeMentor phonemeId={stage === 0 ? phonemes[index]?.id : undefined} />
     <QuestionNotebook floating scope="preview" origin={notebookOrigin()} />
   </section>;

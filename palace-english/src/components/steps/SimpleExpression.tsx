@@ -95,7 +95,7 @@ export function SimpleExpression({ manifest, session }: Props) {
           pendingHint="请先看参考答案，再录音。"
         />
         </details>
-        <RecorderPanel key={current.id} unitId={manifest.id} itemId={current.id} />
+        <RecorderPanel unitId={manifest.id} itemId={current.id} scope={session.view.mode === 'preview' ? 'lesson-preview' : 'formal'} />
         <div className="actions" style={{ padding: 0 }}>
           <AssessmentSubmit key={current.id} session={session} manifest={manifest} itemId={current.id} />
           {session.view.mode === 'review' ? (

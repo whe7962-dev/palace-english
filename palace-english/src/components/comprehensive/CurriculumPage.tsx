@@ -6,6 +6,7 @@ import { COMPREHENSIVE_MODES, MODE_LABELS, getComprehensiveGate, passedUnitSound
 import { loadComprehensiveProgress } from '../../storage/comprehensiveProgress';
 import { ChallengePractice } from './ChallengePractice';
 import { QuestionNotebook } from '../notebook/QuestionNotebook';
+import { ChallengeRecordingsButton } from '../recording/RecordingLibrary';
 import './curriculum.css';
 
 export function CurriculumPage({ route }: { route: string }) {
@@ -87,7 +88,10 @@ function Challenges() {
       <h2>用四个前元音体验六关</h2>
       <p>依次练 /iː/、/ɪ/、/e/、/æ/。体验提供回听和答案反馈，录音留在本机。</p>
       <ol className="challenge-mode-list">{COMPREHENSIVE_MODES.map(mode => <li key={mode}>{MODE_LABELS[mode]}</li>)}</ol>
-      <a className="curriculum-cta" href="#challenge/practice">进入体验</a>
+      <div className="challenge-actions">
+        <a className="curriculum-cta" href="#challenge/practice">进入体验</a>
+        <ChallengeRecordingsButton />
+      </div>
       <QuestionNotebook scope="preview" />
     </section>
   </>;

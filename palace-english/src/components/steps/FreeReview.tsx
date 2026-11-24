@@ -90,7 +90,7 @@ export function FreeReview({ manifest, session }: Props) {
               pendingHint="视频还没准备好。准备好以后，点播放才会出声。"
             />
           )}
-          <RecorderPanel unitId={manifest.id} itemId={`review-${phoneme.id}`} />
+          <RecorderPanel unitId={manifest.id} itemId={`review-${phoneme.id}`} scope={session.view.mode === 'preview' ? 'lesson-preview' : 'formal'} />
         </>
       )}
     </SceneStage>

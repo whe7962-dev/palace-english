@@ -24,9 +24,9 @@ export function AssessmentSubmit({ manifest, itemId, session }: Props) {
     try {
       const request = getAssessmentTargets(manifest, itemId);
       if (!request) { setMessage('本条的评测目标待确认。'); return; }
-      const rows = await listRecordings(itemId);
-      const last = rows.filter(row => row.unitId === manifest.id).at(-1);
-      if (!last) { setMessage('请先录下并保存这一条，再提交评测。'); return; }
+      const rows = await listRecordings(itemId, manifest.id, 'formal');
+      const last = rows.at(-1);
+      if (!last) { setMessage('请先在正式学习中录下并保存这一条，再提交评测。'); return; }
       const quality = await measureQuality(last.blob);
       if (!alive.current) return;
       if (!quality.ok) { setMessage(quality.message ?? '请重录这一条。'); return; }

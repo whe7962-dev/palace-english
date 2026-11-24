@@ -132,7 +132,7 @@ export function ShadowingPractice({ manifest, session }: Props) {
           {audio.speakerId && <p className="note">示范说话人 {audio.speakerId}</p>}
           <MediaSlot media={audio} kind="audio" title="本条示范待录" pendingHint="可以先看文字、在本地练习。" />
         </div>)}
-        <RecorderPanel key={current.id} unitId={manifest.id} itemId={current.id} />
+        <RecorderPanel unitId={manifest.id} itemId={current.id} scope={session.view.mode === 'preview' ? 'lesson-preview' : 'formal'} />
         <div className="actions" style={{ padding: 0 }}>
           <AssessmentSubmit key={current.id} session={session} manifest={manifest} itemId={current.id} />
           {session.view.mode === 'review' ? (

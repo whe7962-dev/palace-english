@@ -1,20 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRecorder } from '../../hooks/useRecorder';
-import { deleteRecording, listRecordings, saveRecording, type StoredRecording } from '../../storage/recordingStore';
+import {
+  deleteRecording, listRecordings, saveRecording, subscribeRecordingChanges, type RecordingScope, type StoredRecording,
+} from '../../storage/recordingStore';
 import { GhostButton, PrimaryButton, SecondaryButton } from '../shared/UiBits';
 import { RecordingConsent, RECORDING_NOTICE_KEY } from './RecordingConsent';
 
 interface Props {
   unitId: string;
   itemId: string;
+  scope: RecordingScope;
   disabledReason?: string;
 }
 
 export function RecorderPanel(props: Props) {
-  return <ItemRecorder key={JSON.stringify([props.unitId, props.itemId])} {...props} />;
+  return <ItemRecorder key={JSON.stringify([props.unitId, props.itemId, props.scope])} {...props} />;
 }
 
-function ItemRecorder({ unitId, itemId, disabledReason }: Props) {
+function ItemRecorder({ unitId, itemId, scope, disabledReason }: Props) {
   const recorder = useRecorder();
   const [records, setRecords] = useState<StoredRecording[]>([]);
   const [showNotice, setShowNotice] = useState(false);
@@ -27,14 +30,15 @@ function ItemRecorder({ unitId, itemId, disabledReason }: Props) {
   const consented = useRef(false);
 
   useEffect(() => {
+    const unsubscribe = subscribeRecordingChanges(refresh);
     void refresh();
-    return () => { reads.current++; };
-  }, [unitId, itemId]);
+    return () => { unsubscribe(); reads.current++; };
+  }, [unitId, itemId, scope]);
 
   async function refresh() {
     const request = ++reads.current;
     try {
-      const rows = await listRecordings(itemId, unitId);
+      const rows = await listRecordings(itemId, unitId, scope);
       if (request !== reads.current) return;
       setRecords(rows);
       setReadError(null);
@@ -71,11 +75,11 @@ function ItemRecorder({ unitId, itemId, disabledReason }: Props) {
       await saveRecording({
         unitId,
         itemId,
+        scope,
         mimeType: recorder.blob.type || 'audio/webm',
         blob: recorder.blob,
       });
       recorder.reset();
-      await refresh();
     } catch {
       setStoreError('录音没保存成功，请再试一次。录音只会保存在这个浏览器里。');
     } finally {
@@ -88,7 +92,6 @@ function ItemRecorder({ unitId, itemId, disabledReason }: Props) {
     setStoreError(null);
     try {
       await deleteRecording(id);
-      await refresh();
     } catch {
       setStoreError('录音删除失败，请重试。');
     }

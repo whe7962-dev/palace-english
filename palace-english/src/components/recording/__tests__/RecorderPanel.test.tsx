@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { COURSE_RESET_EVENT } from '../../../domain/courseReset';
 import * as recordings from '../../../storage/recordingStore';
 import { RecorderPanel } from '../RecorderPanel';
+import { RecordingLibrary } from '../RecordingLibrary';
 import { RECORDING_NOTICE_KEY } from '../RecordingConsent';
 
 async function performAndSettle(action: () => void) {
@@ -14,7 +15,8 @@ async function performAndSettle(action: () => void) {
     const writes = [...vi.mocked(recordings.saveRecording).mock.results, ...vi.mocked(recordings.deleteRecording).mock.results];
     await Promise.allSettled(writes.map((call) => call.value));
     // 保存和删除完成后组件还会刷新列表。等候这第二笔事务后再检查界面。
-    await Promise.allSettled(vi.mocked(recordings.listRecordings).mock.results.map((call) => call.value));
+    const reads = [...vi.mocked(recordings.listRecordings).mock.results, ...vi.mocked(recordings.listRecordingsByUnit).mock.results];
+    await Promise.allSettled(reads.map(call => call.value));
   });
 }
 
@@ -46,8 +48,8 @@ describe('录音操作与条目隔离', () => {
   let root: Root;
   let getUserMedia: ReturnType<typeof vi.fn<() => Promise<MediaStream>>>;
   const testButton = (id: string) => host.querySelector<HTMLButtonElement>('[data-testid="' + id + '"]');
-  const render = async (itemId: string) => {
-    await performAndSettle(() => root.render(<RecorderPanel unitId="isolated-course" itemId={itemId} />));
+  const render = async (itemId: string, scope: recordings.RecordingScope = 'formal') => {
+    await performAndSettle(() => root.render(<RecorderPanel unitId="isolated-course" itemId={itemId} scope={scope} />));
   };
   const click = async (id: string) => {
     expect(testButton(id)).toBeTruthy();
@@ -58,6 +60,7 @@ describe('录音操作与条目隔离', () => {
     vi.spyOn(recordings, 'saveRecording');
     vi.spyOn(recordings, 'deleteRecording');
     vi.spyOn(recordings, 'listRecordings');
+    vi.spyOn(recordings, 'listRecordingsByUnit');
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
     vi.stubGlobal('indexedDB', new IDBFactory());
     vi.stubGlobal('MediaRecorder', SimulatedRecorder);
@@ -126,6 +129,28 @@ describe('录音操作与条目隔离', () => {
     expect(await recordings.listRecordings('word-ship')).toHaveLength(1);
   });
 
+  it('体验录音仅在体验里显示和删除，回到正式课只显示正式录音', async () => {
+    const itemId = 'word-pen';
+    const formal = await recordings.saveRecording({
+      unitId: 'isolated-course', itemId, scope: 'formal', blob: new Blob(['formal']), mimeType: 'audio/webm',
+    });
+    await render(itemId);
+    expect(testButton('delete-recording')).toBeTruthy();
+    await render(itemId, 'lesson-preview');
+    expect(testButton('delete-recording')).toBeNull();
+    getUserMedia.mockResolvedValueOnce(microphone().stream);
+    await click('start-recording');
+    await click('stop-recording');
+    await act(async () => SimulatedRecorder.instances[0].finish());
+    await click('save-recording');
+    expect((await recordings.listRecordings(itemId, 'isolated-course', 'lesson-preview'))).toHaveLength(1);
+    await click('delete-recording');
+    expect(testButton('delete-recording')).toBeNull();
+    await render(itemId);
+    expect(testButton('delete-recording')).toBeTruthy();
+    expect((await recordings.listRecordings(itemId)).map(row => row.id)).toEqual([formal.id]);
+  });
+
   it('切换条目后迟到的麦克风许可会释放音轨，空录音不可保存', async () => {
     const first = microphone();
     let grant!: (stream: MediaStream) => void;
@@ -152,6 +177,29 @@ describe('录音操作与条目隔离', () => {
     expect(testButton('start-recording')?.disabled).toBe(false);
     await render('word-pen');
     expect(host.textContent).not.toContain('无法读取本地录音');
+  });
+
+  it('录音册删除后题内同步收起该条播放器，同时保留未保存的新录音', async () => {
+    const unitId = 'isolated-course';
+    const itemId = 'word-ship';
+    await performAndSettle(() => root.render(<>
+      <RecorderPanel unitId={unitId} itemId={itemId} scope="formal" />
+      <RecordingLibrary unitId={unitId} scope="formal" onClose={() => {}} />
+    </>));
+    getUserMedia.mockResolvedValueOnce(microphone().stream);
+    await click('start-recording');
+    await click('stop-recording');
+    await act(async () => SimulatedRecorder.instances[0].finish());
+    await performAndSettle(() => {
+      void recordings.saveRecording({ unitId, itemId, scope: 'formal', blob: new Blob(['previous']), mimeType: 'audio/webm' });
+    });
+    expect(host.querySelector('[data-testid="recorder-panel"] .item-list audio')).toBeTruthy();
+    expect(testButton('delete-library-recording')).toBeTruthy();
+    await click('delete-library-recording');
+    expect(host.querySelector('[data-testid="recorder-panel"] .item-list audio')).toBeNull();
+    expect(testButton('delete-library-recording')).toBeNull();
+    expect(testButton('save-recording')).toBeTruthy();
+    expect(host.querySelector('.recorder audio')).toBeTruthy();
   });
 
   it('保存失败保留可重试的草稿，删除失败保留已存录音', async () => {

@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isolatedBrowser, waitForCheck } from './isolated-browser.mjs';
+import { seedSilentRecordings } from './qa-recording-fixtures.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const base = process.env.QA_BASE_URL ?? 'http://127.0.0.1:5183/';
@@ -71,6 +72,9 @@ try {
   const formalData = 'Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith("palace-english.progress")||k.includes("comprehensive")).map(k=>[k,JSON.parse(localStorage[k])]))';
   await send('Runtime.enable');
   await send('Page.enable');
+  await send('Page.addScriptToEvaluateOnNewDocument', {source:`if(navigator.mediaDevices){
+    navigator.mediaDevices.getUserMedia=async()=>{throw Error('Real microphone disabled in QA')};
+  }`});
   await send('Page.navigate', {url:base});
   await click('[data-testid="confirm-meet-group"]');
   await click('[data-testid="confirm-sound"]');
@@ -90,6 +94,31 @@ try {
   checks.push('目录48项，过滤20元音和28辅音；符号差异和缺卡项可展开');
   await click('a[href="#challenge"]');
   await wait('document.querySelector(".challenge-status")?.textContent.includes("0 / 48")','Formal gate 0/48');
+  await page(`(${seedSilentRecordings})(${JSON.stringify([
+    {id:'qa-old-challenge',unitId:'front-vowels-challenge-preview',itemId:'preview-read-i-long',createdAt:'2026-11-21T01:00:00Z'},
+    {id:'qa-new-challenge',unitId:'front-vowels-challenge-preview',itemId:'preview-word-word-sheep',scope:'challenge-preview',createdAt:'2026-11-22T01:00:00Z'},
+    {id:'qa-formal',unitId:'front-vowels-1',itemId:'word-sheep',scope:'formal',createdAt:'2026-11-23T01:00:00Z'}
+  ])})`);
+  const libraryRows = '[data-testid="recording-item"]';
+  async function openChallengeLibrary() {
+    await click('[data-testid="open-challenge-recordings"]');
+    await wait('document.querySelectorAll(' + JSON.stringify(libraryRows) + ').length === 2', 'Challenge library must contain both preview recordings only');
+    const titles = await page('Array.from(document.querySelectorAll(' + JSON.stringify(libraryRows+' strong') + '), el=>el.textContent)');
+    assert.ok(titles.some(text => text.includes('/iː/')) && titles.some(text => text.includes('sheep')));
+    assert.ok(titles.every(text => !text.includes('preview-') && !text.includes('word-')));
+  }
+  await openChallengeLibrary();
+  const legacyAudio = 'Array.from(document.querySelectorAll(' + JSON.stringify(libraryRows) + ')).find(el=>el.innerText.includes("/iː/")).querySelector("audio")';
+  await wait(legacyAudio + '?.src.startsWith("blob:") && ' + legacyAudio + '.readyState >= 1', 'Legacy recording player has no local audio');
+  const playAt = await page(`(()=>{const el=${legacyAudio};el.scrollIntoView({block:'center'});
+    const b=el.getBoundingClientRect(), x=b.left+22, y=b.top+b.height/2;
+    if(!el.contains(document.elementFromPoint(x,y)))throw Error('Native audio control is covered');
+    return {x,y}})()`);
+  await send('Input.dispatchMouseEvent', {type:'mousePressed',button:'left',clickCount:1,...playAt});
+  await send('Input.dispatchMouseEvent', {type:'mouseReleased',button:'left',clickCount:1,...playAt});
+  await wait(legacyAudio + '.ended', 'Legacy challenge audio did not finish');
+  await click('[data-testid="close-recordings"]');
+  checks.push('综合关首页可回听旧版按音录音，标题展示 /iː/ 和已学词；只列综合体验录音');
   await click('a[href="#challenge/practice"]');
   for (const [i, symbol] of ['/iː/','/ɪ/','/e/','/æ/'].entries()) {
     await wait('document.querySelector(".challenge-symbol")?.innerText === ' + JSON.stringify(symbol), 'Reading item ' + symbol);
@@ -175,6 +204,10 @@ try {
   }
   checks.push('四个已学词朗读入口、目标音与易混词匹配完整');
   await wait('document.querySelector("main h1")?.textContent==="四音体验结束"','Experience completion');
+  await openChallengeLibrary();
+  await click('[data-testid="close-recordings"]');
+  assert.equal(await page('document.querySelector("main h1").textContent'), '四音体验结束');
+  checks.push('六关结束页能查回同一批录音，关闭后仍在结束页');
   await click('button','返回综合关');
   await wait('document.querySelector(".challenge-status")?.textContent.includes("0 / 48")','Formal gate preserved');
   await click('a[href="#lesson"]','返回前元音课');

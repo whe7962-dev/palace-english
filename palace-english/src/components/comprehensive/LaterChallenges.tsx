@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { frontVowelsUnit } from '../../data/frontVowelsUnit';
 import { isMediaReady, type ExampleWord, type MediaRef, type Phoneme } from '../../types/course';
 import { RecorderPanel } from '../recording/RecorderPanel';
+import { CHALLENGE_PREVIEW_UNIT_ID } from '../../storage/recordingStore';
 import { GhostButton, PrimaryButton, SecondaryButton } from '../shared/UiBits';
 import { shuffled } from './challengeSampling';
 import { PromptAudio } from './PromptAudio';
@@ -122,7 +123,7 @@ export function WordReadingPrompt({ item, onNext, nextLabel }: Navigation & { it
   return <>
     <h3>朗读 <span lang="en">{item.word.text}</span></h3>
     <p>{item.word.meaningZh}。读一遍这个词，留意中间的元音。</p>
-    <RecorderPanel unitId="front-vowels-challenge-preview" itemId={'preview-word-' + item.word.id} />
+    <RecorderPanel unitId={CHALLENGE_PREVIEW_UNIT_ID} itemId={'preview-word-' + item.word.id} scope="challenge-preview" />
     {!identify ? <div className="challenge-actions"><PrimaryButton onClick={() => setIdentify(true)}>开始指认</PrimaryButton>
       <span className="muted">可跳过录音，直接指认。朗读在本机回听。</span></div> : <>
       <Choices label="这个词里练的是哪个元音？" values={symbols} selected={target} onChange={v => { setTarget(v); setChecked(false); }} />
