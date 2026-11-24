@@ -8,6 +8,30 @@
   background: transparent; color: var(--green-dark); font-weight: 600;
 }
 .notebook-chevron { font-size: .9rem; }
+.notebook-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: #fffcf5; }
+.notebook-heading > strong { color: var(--green-dark); }
+.notebook-floating {
+  position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(.75rem, env(safe-area-inset-bottom));
+  z-index: 12; margin: 0; width: max-content; border: 0; background: transparent;
+}
+#lesson-notebook-slot .notebook-floating { position: relative; inset: auto; z-index: auto; }
+.notebook-floating .notebook-toggle {
+  min-height: 44px; gap: .65rem; padding: .45rem .9rem; border-radius: 2rem;
+  border: 1px solid #315b4c; background: var(--green-dark); color: #fff;
+  box-shadow: 0 2px 9px #29241826;
+}
+.notebook-floating .notebook-panel {
+  position: absolute; right: 0; bottom: calc(100% + .5rem); width: min(23rem, calc(100vw - 2rem));
+  max-height: min(38rem, calc(100vh - 6.5rem)); max-height: min(38rem, calc(100dvh - 6.5rem));
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+  border: 1px solid var(--paper-line); border-radius: .95rem; background: #fffcf5;
+  box-shadow: 0 6px 26px #29241833;
+}
+.notebook-floating .notebook-heading { position: sticky; top: 0; z-index: 1; padding-block: .3rem; border-bottom: 1px solid var(--paper-line); }
+@media (max-width: 600px) {
+  .notebook-floating .notebook-panel { max-height: 40vh; max-height: 40dvh; }
+}
+.notebook-takeaway .notebook-actions { margin-block: .35rem; }
 .notebook-panel { padding: .1rem 1rem 1rem; }
 .notebook-origin { margin: .5rem 0 .8rem; color: var(--ink-soft); }
 .notebook-field, .notebook-ink-label { display: block; font-weight: 600; }

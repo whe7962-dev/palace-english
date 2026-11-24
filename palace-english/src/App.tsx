@@ -128,6 +128,7 @@ function FrontVowelLesson() {
                 回到正在学的地方
               </SecondaryButton>
             ) : null}
+            <div id="lesson-notebook-slot" />
           </div>
           <p className="footer-note">
             不用登录。学习和录音都只保存在这个浏览器里。如果清除浏览数据，可能会丢失。打分功能还没准备好，这里不会出现假分数。

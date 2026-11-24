@@ -295,6 +295,11 @@ export function ListeningPractice({ manifest, session }: Props) {
 
   return (
     <SceneStage
+      lesson={{
+        unitId: manifest.id, view: session.view,
+        itemId: round?.status === 'in-progress' ? currentQuestion?.id : round ? 'round-result' : 'start',
+        itemLabel: round?.status === 'in-progress' ? `第 ${currentIndex + 1} 题` : round ? '本轮小结' : undefined,
+      }}
       phonemes={manifest.phonemes}
       hotspots={frontVowelHotspots()}
       lensMode={lensMode}

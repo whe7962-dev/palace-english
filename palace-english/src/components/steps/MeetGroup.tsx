@@ -21,6 +21,7 @@ export function MeetGroup({ manifest, session }: Props) {
   });
   return (
     <SceneStage
+      lesson={{ unitId: manifest.id, view: session.view }}
       phonemes={manifest.phonemes}
       hotspots={frontVowelHotspots()}
       lensMode={lensMode}

@@ -28,6 +28,7 @@ export function ShadowingPractice({ manifest, session }: Props) {
       official: word.official,
       audios: word.audios,
       targets: word.text,
+      phonemeId: word.targetPhonemeId,
       target: manifest.phonemes.find((item) => item.id === word.targetPhonemeId)?.teachingIpa,
       letters: word.targetLetters,
     })),
@@ -40,6 +41,7 @@ export function ShadowingPractice({ manifest, session }: Props) {
       official: sentence.official,
       audios: [sentence.audio],
       targets: sentence.targetWords?.join('、'),
+      phonemeId: sentence.targetPhonemeId,
       target: manifest.phonemes.find((item) => item.id === sentence.targetPhonemeId)?.teachingIpa,
       letters: '',
     })),
@@ -61,6 +63,10 @@ export function ShadowingPractice({ manifest, session }: Props) {
 
   return (
     <SceneStage
+      lesson={{
+        unitId: manifest.id, view: session.view, itemId: current.id, itemLabel: current.title,
+        mentorPhonemeId: current.phonemeId,
+      }}
       phonemes={manifest.phonemes}
       hotspots={frontVowelHotspots()}
       lensMode={lensMode}

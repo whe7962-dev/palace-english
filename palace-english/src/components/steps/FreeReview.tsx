@@ -33,6 +33,7 @@ export function FreeReview({ manifest, session }: Props) {
 
   return (
     <SceneStage
+      lesson={{ unitId: manifest.id, view: session.view, itemId: phoneme.id, itemLabel: phoneme.teachingIpa }}
       phonemes={phonemes}
       hotspots={frontVowelHotspots()}
       anchorPhonemeId={phoneme.id}

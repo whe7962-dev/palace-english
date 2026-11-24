@@ -3,8 +3,10 @@ import type { LensInteractionMode } from '../../domain/lensPolicy';
 import { RESET_COURSE_ACTION_LABEL } from '../../domain/courseReset';
 import { useCourseActions } from '../../context/CourseActions';
 import { GhostButton, SecondaryButton } from '../shared/UiBits';
+import { MentorPanel } from '../mentor/MentorPanel';
 
 interface Props {
+  mentorPhonemeId?: string;
   lensMode: LensInteractionMode;
   canMove: boolean;
   onReturnToAnchor: () => void;
@@ -22,19 +24,25 @@ function guideHint(lensMode: LensInteractionMode): string {
   return '把放大镜放到音标上可以看示范，放到例词上可以听录音。';
 }
 
-export function SceneCompanions({ lensMode, canMove, onReturnToAnchor }: Props) {
+export function SceneCompanions({ lensMode, canMove, onReturnToAnchor, mentorPhonemeId }: Props) {
   const actions = useCourseActions();
   const [open, setOpen] = useState<OpenPanel>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const guideRef = useRef<HTMLButtonElement>(null);
+  const partnerRef = useRef<HTMLButtonElement>(null);
   const bubbleId = useId();
+  function closePanel() {
+    (open === 'guide' ? guideRef : partnerRef).current?.focus({ preventScroll: true });
+    setOpen(null);
+  }
 
   useEffect(() => {
     if (!open) {
       return;
     }
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setOpen(null);
+      if (event.key === 'Escape' && !event.isComposing && rootRef.current?.contains(event.target as Node)) {
+        closePanel();
       }
     };
     const onPointer = (event: MouseEvent) => {
@@ -56,18 +64,20 @@ export function SceneCompanions({ lensMode, canMove, onReturnToAnchor }: Props) 
         type="button"
         className={`companion-btn${open === 'guide' ? ' is-open' : ''}`}
         data-testid="companion-guide"
+        ref={guideRef}
         aria-expanded={open === 'guide'}
         aria-controls={open === 'guide' ? bubbleId : undefined}
-        aria-label="学习小向导，打开提示和已保存的录音"
+        aria-label="导师，提问或查看已保存的录音"
         onClick={() => setOpen((current) => (current === 'guide' ? null : 'guide'))}
       >
         <GuideFigure />
-        <span className="companion-name">向导</span>
+        <span className="companion-name">导师</span>
       </button>
       <button
         type="button"
         className={`companion-btn${open === 'restart' ? ' is-open' : ''}`}
         data-testid="companion-restart"
+        ref={partnerRef}
         aria-expanded={open === 'restart'}
         aria-controls={open === 'restart' ? bubbleId : undefined}
         aria-label="学习伙伴，打开从头开始学习"
@@ -83,12 +93,12 @@ export function SceneCompanions({ lensMode, canMove, onReturnToAnchor }: Props) 
           id={bubbleId}
           role="dialog"
           data-testid="companion-bubble"
-          aria-label={open === 'guide' ? '向导的提示' : '从头开始学习'}
+          aria-label={open === 'guide' ? '学习导师' : '从头开始学习'}
         >
           <div className="speech-bubble-chrome">
             <GhostButton
               data-testid="close-companion-bubble"
-              onClick={() => setOpen(null)}
+              onClick={closePanel}
               aria-label="关闭对话"
             >
               关闭
@@ -96,7 +106,7 @@ export function SceneCompanions({ lensMode, canMove, onReturnToAnchor }: Props) 
           </div>
           {open === 'guide' ? (
             <>
-              <p className="speech-text">{guideHint(lensMode)}</p>
+              <MentorPanel key={mentorPhonemeId ?? 'choose'} phonemeId={mentorPhonemeId} />
               <div className="speech-actions">
                 <SecondaryButton
                   data-testid="return-to-current-sound"
@@ -119,6 +129,7 @@ export function SceneCompanions({ lensMode, canMove, onReturnToAnchor }: Props) 
                   已保存的录音
                 </SecondaryButton>
               </div>
+              <p className="speech-text">{guideHint(lensMode)}</p>
             </>
           ) : (
             <>

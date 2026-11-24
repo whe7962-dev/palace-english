@@ -33,7 +33,7 @@ export function NotebookInk({ strokes, disabled, onChange }: {
   }
   function end(e: PointerEvent<SVGSVGElement>) { if (pointer.current === e.pointerId) pointer.current = null; }
   return <div className="notebook-hand">
-    <svg role="img" data-testid="notebook-ink" aria-label="疑问手写区" aria-disabled={disabled} viewBox="0 0 480 160"
+    <svg role="img" data-testid="notebook-ink" aria-label="笔记手写区" aria-disabled={disabled} viewBox="0 0 480 160"
       preserveAspectRatio="none" onPointerDown={start} onPointerMove={move}
       onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}>
       {strokes.map((line, i) => line.length > 0 && <g key={i}>

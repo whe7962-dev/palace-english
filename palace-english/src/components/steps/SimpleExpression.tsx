@@ -31,6 +31,7 @@ export function SimpleExpression({ manifest, session }: Props) {
 
   return (
     <SceneStage
+      lesson={{ unitId: manifest.id, view: session.view, itemId: current.id, itemLabel: current.questionText }}
       phonemes={manifest.phonemes}
       hotspots={frontVowelHotspots()}
       lensMode={lensMode}

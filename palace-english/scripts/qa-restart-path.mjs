@@ -4,7 +4,7 @@
  * Project-local profile only. Does not read or write the user's Chrome
  * profile or their formal learning progress.
  */
-import { isolatedBrowser } from './isolated-browser.mjs';
+import { isolatedBrowser, waitForCheck } from './isolated-browser.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -237,7 +237,13 @@ async function main() {
       mobile: false,
     });
     await cdp.send('Page.navigate', { url: BASE });
-    await delay(900);
+    await waitForCheck(() => cdp.evaluate('Boolean(document.querySelector("[data-scene-stage]"))'), 'Initial lesson did not mount');
+    async function reloadLesson(selector) {
+      const previousDocument = await cdp.evaluate('performance.timeOrigin');
+      await cdp.send('Page.reload');
+      await waitForCheck(() => cdp.evaluate(`performance.timeOrigin !== ${previousDocument} &&
+        Boolean(document.querySelector(${JSON.stringify(selector)}))`), 'Reloaded lesson did not reach ' + selector);
+    }
 
     const inspect = (selector) => cdp.evaluate(`(${INSPECT_FN})(${JSON.stringify(selector)})`);
     const screenshot = async (name) => {
@@ -292,9 +298,7 @@ async function main() {
       })()`,
       true,
     );
-    await delay(400);
-    await cdp.send('Page.reload');
-    await delay(900);
+    await reloadLesson('[data-testid^="shadowing-item-"]');
 
     await screenshot('01-seeded-shadowing-1280x700');
     let snap = await snapshot();
@@ -528,8 +532,7 @@ async function main() {
 
     await click('[data-testid="close-recordings"]', '关闭录音库');
     await delay(200);
-    await cdp.send('Page.reload');
-    await delay(900);
+    await reloadLesson('[data-testid="confirm-meet-group"]');
     const afterReload = await snapshot();
     report.steps.push({ label: 'after refresh following reset', snapshot: afterReload });
     await screenshot('07-after-refresh-reset-persists-1280x700');

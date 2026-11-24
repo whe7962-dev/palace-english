@@ -17,3 +17,25 @@
 .challenge-set legend { font-weight: 600; }
 .challenge-reference-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .75rem; }
 .challenge-reference-pair .challenge-audio { width: 100%; }
+.challenge-practice { padding-bottom: 4.5rem; }
+.challenge-mentor {
+  position: fixed;
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  left: max(1rem, env(safe-area-inset-left));
+  z-index: 11;
+}
+.challenge-mentor > button { min-height: 44px; background: var(--paper); }
+.challenge-mentor-window {
+  position: absolute;
+  bottom: calc(100% + .5rem);
+  left: 0;
+  width: min(23rem, calc(100vw - 2rem));
+  max-height: min(60dvh, 30rem);
+  padding: .85rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--paper-line);
+  border-radius: .95rem;
+  background: #fffcf5;
+  box-shadow: 0 6px 26px #29241833;
+}

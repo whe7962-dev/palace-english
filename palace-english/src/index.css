@@ -398,6 +398,8 @@ h3 {
   z-index: 2;
 }
 
+.book > .actions { align-items: center; z-index: 12; }
+
 .btn {
   border-radius: 999px;
   border: 1.5px solid transparent;
@@ -682,6 +684,7 @@ h3 {
 
 .scene-companions {
   position: absolute;
+  top: 10px;
   left: 10px;
   bottom: 10px;
   z-index: 5;
@@ -895,6 +898,23 @@ h3 {
 }
 
 .sound-guide { margin: .65rem 0; }
+.speech-bubble-guide {
+  width: min(23rem, calc(100vw - 12rem));
+  max-height: min(52vh, 30rem, calc(100% - 8px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.speech-bubble-guide .speech-bubble-chrome { float: right; margin-left: .4rem; }
+.speech-bubble-guide .speech-actions { margin-top: .7rem; }
+.speech-bubble-guide .speech-text { margin: .6rem 0 0; }
+@media (max-width: 600px) {
+  .speech-bubble-guide, .speech-bubble-restart {
+    left: 0;
+    bottom: 5.3rem;
+    width: min(22rem, calc(100vw - 4rem));
+  }
+  .speech-bubble-guide { max-height: min(48dvh, 24rem, calc(100% - 5.8rem)); }
+}
 .sound-guide summary { cursor: pointer; font-weight: 600; }
 .sound-guide img { display: block; width: min(100%, 28rem); height: auto; margin-top: .5rem; }
 .guide-word { padding: .35rem 0; }
@@ -908,6 +928,13 @@ h3 {
 .scene-overlay[aria-label="听辨练习"] .lede { margin: .25rem 0; }
 @media (max-width: 860px), (max-height: 620px) {
   .page, .book { height: auto; min-height: 100vh; overflow: visible; }
+  .book > .actions {
+    position: sticky;
+    bottom: 0;
+    padding-block: .4rem max(.4rem, env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 1px solid var(--paper-line);
+  }
   .scene-stage { flex: auto; min-height: 32rem; }
   .scene-overlay, .scene-stage.is-overview .scene-overlay { max-width: calc(100% - 2rem); }
   .progress-row { grid-template-columns: repeat(3, 1fr); }

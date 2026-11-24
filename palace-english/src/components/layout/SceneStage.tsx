@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Phoneme } from '../../types/course';
+import { STEP_LABELS, type ViewState } from '../../types/progress';
+import { QuestionNotebook } from '../notebook/QuestionNotebook';
 import { HOTSPOT_DWELL_MS, SCENE_WIDTH, type Point } from '../../domain/sceneGeometry';
 import {
   advanceExploration,
@@ -32,6 +34,13 @@ export interface ScenePreviewApi {
 }
 
 interface Props {
+  lesson: {
+    unitId: string;
+    view: ViewState;
+    itemId?: string;
+    itemLabel?: string;
+    mentorPhonemeId?: string;
+  };
   phonemes: Phoneme[];
   hotspots: SceneHotspot[];
   anchorPhonemeId?: string | null;
@@ -60,6 +69,7 @@ export function overlaySideForPoint(xPercent: number, current: 'left' | 'right')
 }
 
 export function SceneStage({
+  lesson,
   phonemes,
   hotspots,
   anchorPhonemeId,
@@ -88,6 +98,13 @@ export function SceneStage({
     canPreview &&
     Boolean(exploration.selectedId) &&
     exploration.selectedId !== `hotspot-phoneme-${anchorPhonemeId ?? ''}`;
+  const exploringItem = isExploring && ['sound-learning', 'group-review', 'free-review'].includes(lesson.view.step)
+    ? preview?.hotspot : undefined;
+  const mentorSound = exploringItem
+    ? (exploringItem.kind === 'phoneme' ? exploringItem.targetId : undefined)
+    : lesson.mentorPhonemeId ?? anchorPhonemeId ?? undefined;
+  const itemLabel = exploringItem?.label ?? lesson.itemLabel;
+  const stepLabel = STEP_LABELS[lesson.view.step];
 
   useEffect(() => {
     setExploration(clearExploration());
@@ -167,7 +184,13 @@ export function SceneStage({
         }
         onRequestReturn={returnToAnchor}
       />
-      <SceneCompanions lensMode={lensMode} canMove={canMove} onReturnToAnchor={returnToAnchor} />
+      <SceneCompanions lensMode={lensMode} canMove={canMove} onReturnToAnchor={returnToAnchor} mentorPhonemeId={mentorSound} />
+      <QuestionNotebook floating scope={lesson.view.mode === 'preview' ? 'preview' : 'formal'} origin={{
+        unitId: lesson.unitId,
+        modeId: 'lesson-' + lesson.view.step,
+        itemId: exploringItem?.targetId ?? lesson.itemId ?? lesson.view.step,
+        label: itemLabel ? stepLabel + ' · ' + itemLabel : stepLabel,
+      }} />
       <section
         className={`scene-overlay${collapsed ? ' is-collapsed' : ''}`}
         data-scene-overlay="true"

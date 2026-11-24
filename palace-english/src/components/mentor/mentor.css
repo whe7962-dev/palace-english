@@ -1,0 +1,13 @@
+.mentor-panel { min-width: 0; color: var(--ink); }
+.mentor-header, .mentor-actions { display: flex; align-items: center; justify-content: space-between; gap: .55rem; }
+.mentor-panel label { display: block; font-weight: 600; }
+.mentor-panel textarea, .mentor-panel select {
+  font: inherit; font-weight: 400; color: var(--ink); background: #fffdf8; border: 1px solid var(--paper-line);
+  border-radius: .45rem; padding: .45rem .55rem;
+}
+.mentor-panel textarea { display: block; width: 100%; min-height: 3.5rem; margin-block: .3rem .6rem; resize: vertical; }
+.mentor-panel select { display: block; margin-top: .2rem; max-width: 100%; }
+.mentor-actions { align-items: end; flex-wrap: wrap; }
+.mentor-reply { border-top: 1px solid var(--paper-line); margin-top: .7rem; padding-top: .45rem; overflow-wrap: anywhere; }
+.mentor-reply p { line-height: 1.55; margin: .3rem 0; }
+.mentor-reply small { color: var(--ink-soft); }

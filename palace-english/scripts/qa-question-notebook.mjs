@@ -72,6 +72,10 @@ try {
     if (await page(element(toggle) + '.getAttribute("aria-expanded")') !== 'true') await click(toggle);
     await wait(element(testId('notebook-entries')), 'Notebook did not expand and read its records');
   }
+  async function closeNotebook() {
+    await click(testId('notebook-close'));
+    await wait(element(toggle) + '?.getAttribute("aria-expanded")==="false"', 'Notebook did not fold');
+  }
   async function typeNote(value) {
     await click(field);
     await page(element(field) + '.select()');
@@ -137,12 +141,14 @@ try {
     await waitText(beforeEditing);
     assert.equal(await page(element(pad+' polyline') + '.getAttribute("points")'),points);
     checks.push('390px 手机视口默认折叠，文字和真实触摸笔迹折叠后可回读');
+    await closeNotebook();
     await click('.challenge-actions button');
     await openNotebook();
     await waitText('');
     const secondOrigin = await page(element(origin) + '.innerText');
     assert.notEqual(firstOrigin,secondOrigin);
     await typeNote(secondDraft);
+    await closeNotebook();
     await click('a[href="#challenge"]');
     await wait(element('.challenge-status'), 'Challenge overview did not open');
     await click('a[href="#challenge/practice"]');
@@ -182,6 +188,7 @@ try {
     await wait('(async()=>{const {notes}=await '+stored+';const preview=notes.filter(n=>n.scope==="preview");return preview.length===1 && preview[0].content.text==='+JSON.stringify(afterEditing)+';})()', 'Edited note did not replace the original');
     assert.deepEqual((await page(stored)).notes.find(n=>n.scope==='formal'),seededFormal);
     checks.push('可修改已记疑问；修改原条目，已有正式疑问在体验中不可见且原文完整');
+    await closeNotebook();
     for (let i=0;i<4;i++) await click('.challenge-actions button');
     await wait('document.querySelector(".challenge-practice h3")?.innerText.includes("重读元音")','Expected listening-writing item');
     await openNotebook();
@@ -191,6 +198,7 @@ try {
     assert.doesNotMatch(listeningOrigin, /\/(?:iː|ɪ|e|æ)\/|\b(?:sheep|ship|seat|sit|bit|bed|pen|said|cat|hat|pan|she)\b/i);
     assert.equal(await page(element('.challenge-ink') + '.getAttribute("aria-disabled")'),'true');
     await typeNote(listeningDraft);
+    await closeNotebook();
     await hit('Array.from(document.querySelectorAll(".challenge-actions button")).find(el=>el.textContent==="跳过这题")');
     await openNotebook();
     await waitText('');
@@ -201,6 +209,7 @@ try {
     assert.equal(await page(element(origin) + '.innerText'),listeningOrigin);
     assert.equal(await page(element('.challenge-ink') + '.getAttribute("aria-disabled")'),'true');
     checks.push('未播放的听写题可记疑问，题目位置中无标准答案；下一题可从草稿列表找回原题，答题条件仍生效');
+    await closeNotebook();
     await click('a[href="#challenge"]');
     await wait(element('.challenge-status'), 'Challenge overview did not open');
     await openNotebook();
@@ -211,11 +220,29 @@ try {
     assert.equal(await page(element(pad+' polyline') + '.getAttribute("points")'),points);
     assert.equal(await page('window.qaMicRequests'),0);
     assert.deepEqual(uploads,[]);
+    await closeNotebook();
     await click('a[href="#lesson"]');
     await wait('document.querySelector("main h2")?.textContent.includes("/ɪ/")','Course did not resume at prior position');
     assert.deepEqual(await page(progress),originalProgress);
     assert.deepEqual((await page(stored)).notes.find(n=>n.scope==='formal'),seededFormal);
     checks.push('体验总览可重开旧草稿和已记疑问；全程无上传或麦克风调用，回课后仍在 /ɪ/，正式档完整一致');
+    for (const [width, height] of [[390,844], [320,568], [1280,700]]) {
+      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});
+      for (const end of [false,true]) {
+        await page('window.scrollTo(0,' + (end ? 'document.documentElement.scrollHeight' : '0') + ')');
+        const reachable = await page(`['preview-free-review','notebook-toggle'].map(id=>{
+          const button=document.querySelector('[data-testid="'+id+'"]');
+          const rect=button.getBoundingClientRect();
+          return button.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2));
+        })`);
+        assert.deepEqual(reachable,[true,true], 'Review and notebook should both be reachable at ' + width + '×' + height);
+      }
+      await openNotebook();
+      const fits = await page('(()=>{const r='+element(panel)+'.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth+1 && r.top>=0 && r.bottom<=innerHeight+1;})()');
+      assert.ok(fits, 'Open lesson notebook should fit at ' + width + '×' + height);
+      await closeNotebook();
+    }
+    checks.push('基础课回顾与随手记在 320、390、1280 像素宽度各有独立入口，页首页尾都可点，笔记展开后在视口内');
   }
   if (speech) {
     const { verifyNotebookSpeech } = await import('./qa-notebook-speech-flow.mjs');

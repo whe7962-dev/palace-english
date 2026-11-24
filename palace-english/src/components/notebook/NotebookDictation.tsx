@@ -52,7 +52,7 @@ export function NotebookDictation({ disabled, candidate, onCandidateChange, onIn
       generation.current++;
       recording.current.abort();
       recording.current = null;
-      setHint('Chrome 暂时没有返回转写。原来的疑问已保留，可以重新听写或打字。');
+      setHint('Chrome 暂时没有返回转写。原来的笔记已保留，可以重新听写或打字。');
       setPhase('failed');
     }, 10000);
     return () => window.clearTimeout(timeout);
@@ -140,7 +140,7 @@ export function NotebookDictation({ disabled, candidate, onCandidateChange, onIn
         onInsert(candidate.trim());
         setHint('');
         setPhase('closed');
-      }}>确认加入疑问</SecondaryButton>
+      }}>确认加入笔记</SecondaryButton>
     </> : <>
       {phase === 'closed' && <GhostButton data-testid="notebook-voice-toggle" disabled={disabled} onClick={() => void check(false)}>语音输入</GhostButton>}
       {phase === 'checking' && <span role="status">正在检查本机听写…</span>}
@@ -152,7 +152,7 @@ export function NotebookDictation({ disabled, candidate, onCandidateChange, onIn
       {phase === 'downloading' && <p>普通话语言包正在下载。</p>}
       {(phase === 'unsupported' || phase === 'unavailable') && <p>当前浏览器无法在本机听写普通话。可以继续打字或手写。</p>}
       {phase === 'available' && <>
-        <p>{micBusy ? '正在录制习题答案，录完后可以听写疑问。' : '用普通话说出疑问。声音在本机处理，写入前可以修改。'}</p>
+        <p>{micBusy ? '正在录制习题答案，录完后可以听写笔记。' : '用普通话说出想记的内容。声音在本机处理，写入前可以修改。'}</p>
         <SecondaryButton data-testid="notebook-voice-start" disabled={disabled || micBusy} onClick={start}>开始听写</SecondaryButton>
       </>}
       {active && <>

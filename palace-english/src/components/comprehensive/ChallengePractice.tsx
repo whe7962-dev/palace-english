@@ -7,6 +7,7 @@ import { isMediaReady, type ListeningQuestion, type Phoneme } from '../../types/
 import { MediaSlot } from '../media/MediaSlot';
 import { RecorderPanel } from '../recording/RecorderPanel';
 import { QuestionNotebook } from '../notebook/QuestionNotebook';
+import { ChallengeMentor } from './ChallengeMentor';
 import type { NotebookOrigin } from '../../storage/questionNotebook';
 import { COMPREHENSIVE_MODES } from '../../domain/comprehensive';
 import { GhostButton, PrimaryButton, SecondaryButton } from '../shared/UiBits';
@@ -147,6 +148,9 @@ export function ChallengePractice({ onExit }: { onExit: () => void }) {
   const count = counts[stage] ?? 0;
   const nextLabel = index + 1 < count ? '下一题' : stage < modes.length - 1 ? '继续' + modes[stage + 1] : '完成体验';
   function notebookOrigin(): NotebookOrigin | undefined {
+    if (stage >= modes.length) return {
+      unitId: course.id, modeId: 'comprehensive-summary', itemId: 'after-six', label: '前元音 · 六关小结',
+    };
     if (!count) return;
     // A new run shuffles its questions. Attach writing to the actual prompt, not its screen index.
     let itemId: string;
@@ -197,6 +201,7 @@ export function ChallengePractice({ onExit }: { onExit: () => void }) {
       {stage === 4 && methods[index] && <MethodPrompt key={index} phoneme={methods[index]} onNext={advance} nextLabel={nextLabel} />}
       {stage === 5 && reading[index] && <WordReadingPrompt key={index} item={reading[index]} onNext={advance} nextLabel={nextLabel} />}
     </> : <p>本轮六项体验已结束。返回课程可以接着正式学习。</p>}
-    <QuestionNotebook scope="preview" origin={notebookOrigin()} />
+    <ChallengeMentor phonemeId={stage === 0 ? phonemes[index]?.id : undefined} />
+    <QuestionNotebook floating scope="preview" origin={notebookOrigin()} />
   </section>;
 }
