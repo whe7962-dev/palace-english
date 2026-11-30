@@ -180,7 +180,7 @@ async function main() {
       deviceScaleFactor: 1,
       mobile: false,
     });
-    await cdp.send('Page.navigate', { url: BASE });
+    await cdp.send('Page.navigate', { url: new URL('#lesson', BASE).href });
     await waitForCheck(() => cdp.evaluate('Boolean(document.querySelector("[data-scene-stage]"))'), 'Initial lesson did not mount');
     async function reloadLesson(selector) {
       const previousDocument = await cdp.evaluate('performance.timeOrigin');

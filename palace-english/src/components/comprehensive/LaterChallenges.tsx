@@ -9,13 +9,12 @@ import { PromptAudio } from './PromptAudio';
 
 const course = frontVowelsUnit;
 const words = course.words.filter(word => word.official);
-const wordByText = new Map(words.map(w => [w.text, w]));
 const phonemeById = new Map(course.phonemes.map(p => [p.id, p]));
 
 interface Pair { word: ExampleWord; contrast: ExampleWord; }
 interface SpeakerExample { word: ExampleWord; sample: MediaRef; }
 interface TransferItem { references: SpeakerExample[]; prompt: SpeakerExample; }
-interface Navigation { onNext: () => void; nextLabel: string; }
+interface Navigation { onNext: (checked: boolean) => void; nextLabel: string; }
 
 function sampleFor(word: ExampleWord, speaker: string) {
   return word.audios.find(a => isMediaReady(a) && a.accent === 'american' && a.speakerId === speaker);
@@ -25,16 +24,15 @@ function wordSymbol(word: ExampleWord) {
   return phonemeById.get(word.targetPhonemeId)!.teachingIpa;
 }
 
+function differsOnlyInVowel(word: ExampleWord, other: ExampleWord) {
+  const consonants = (ipa: string) => ipa.replace(/[iɪɛæ]ː?/g, '_');
+  return word.targetPhonemeId !== other.targetPhonemeId && consonants(word.ipa) === consonants(other.ipa);
+}
+
 export function buildReadingItems(): Pair[] {
-  // These contrasts were chosen in the course's listening bank. Each word is part of this unit.
-  const pairs: Pair[] = [];
-  for (const question of course.listeningQuestions) {
-    if (!question.official || !isMediaReady(question.audio) || question.options.length !== 2) continue;
-    const word = wordByText.get(question.correctOptionId);
-    const contrast = wordByText.get(question.options.find(o => o.id !== question.correctOptionId)?.text ?? '');
-    if (word && contrast && word.targetPhonemeId !== contrast.targetPhonemeId &&
-        !pairs.some(p => p.word.id === word.id && p.contrast.id === contrast.id)) pairs.push({word, contrast});
-  }
+  const pairs = words.flatMap(word => words
+    .filter(contrast => differsOnlyInVowel(word, contrast))
+    .map(contrast => ({word, contrast})));
   const candidates = shuffled(pairs);
   return shuffled(course.phonemes.flatMap(p => candidates.filter(pair => pair.word.targetPhonemeId === p.id).slice(0, 1)));
 }
@@ -55,8 +53,8 @@ export function buildTransferItems(): TransferItem[] {
 }
 
 function ExerciseFooter({ ready, onNext, nextLabel }: Navigation & { ready: boolean }) {
-  return <div className="challenge-actions">{ready ? <PrimaryButton onClick={onNext}>{nextLabel}</PrimaryButton> :
-    <GhostButton onClick={onNext}>跳过这题</GhostButton>}</div>;
+  return <div className="challenge-actions">{ready ? <PrimaryButton onClick={() => onNext(true)}>{nextLabel}</PrimaryButton> :
+    <GhostButton onClick={() => onNext(false)}>跳过这题</GhostButton>}</div>;
 }
 
 function Choices({ label, values, selected, onChange, disabled = false }: {
@@ -110,15 +108,14 @@ export function MethodPrompt({ phoneme, onNext, nextLabel }: Navigation & { phon
   </>;
 }
 
-function wordAndSound(w: ExampleWord) { return w.text + ' · ' + wordSymbol(w); }
 export function WordReadingPrompt({ item, onNext, nextLabel }: Navigation & { item: Pair }) {
   const [identify, setIdentify] = useState(false);
   const [target, setTarget] = useState<string>();
   const [contrast, setContrast] = useState<string>();
   const [checked, setChecked] = useState(false);
   const [contrastOptions] = useState(() => shuffled([
-    item.contrast, ...shuffled(words.filter(w => w !== item.word && w !== item.contrast)).slice(0, 2),
-  ]).map(wordAndSound));
+    item.contrast, ...shuffled(words.filter(w => w !== item.word && !differsOnlyInVowel(item.word, w))).slice(0, 2),
+  ]).map(word => word.text));
   const [symbols] = useState(() => shuffled(course.phonemes.map(p => p.teachingIpa)));
   return <>
     <h3>朗读 <span lang="en">{item.word.text}</span></h3>
@@ -128,9 +125,10 @@ export function WordReadingPrompt({ item, onNext, nextLabel }: Navigation & { it
       <span className="muted">可跳过录音，直接指认。朗读在本机回听。</span></div> : <>
       <Choices label="这个词里练的是哪个元音？" values={symbols} selected={target} onChange={v => { setTarget(v); setChecked(false); }} />
       <Choices label="哪个已学词和它只换了元音？" values={contrastOptions} selected={contrast} onChange={v => { setContrast(v); setChecked(false); }} />
+      {(!target || !contrast) && <p className="muted">选一个音标和一个单词，就可以核对。</p>}
       <SecondaryButton disabled={!target || !contrast} onClick={() => setChecked(true)}>核对指认</SecondaryButton>
       {checked && <p role="status" className="challenge-feedback">
-        {feedbackLead(target === wordSymbol(item.word) && contrast === wordAndSound(item.contrast))}
+        {feedbackLead(target === wordSymbol(item.word) && contrast === item.contrast.text)}
         {item.word.text} 的元音是 {wordSymbol(item.word)}，换成 {wordSymbol(item.contrast)} 就是 {item.contrast.text}。
       </p>}
     </>}

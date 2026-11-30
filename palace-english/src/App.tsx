@@ -17,6 +17,7 @@ import { ShadowingPractice } from './components/steps/ShadowingPractice';
 import { SimpleExpression } from './components/steps/SimpleExpression';
 import { FreeReview } from './components/steps/FreeReview';
 import { CurriculumPage } from './components/comprehensive/CurriculumPage';
+import { PalaceEntrance } from './components/entrance/PalaceEntrance';
 import type { StepId } from './types/progress';
 
 function subscribeLocation(onChange: () => void) {
@@ -28,6 +29,7 @@ export function App() {
   const route = useSyncExternalStore(subscribeLocation, () => window.location.hash);
   if (['#phonemes', '#challenge', '#challenge/practice'].includes(route))
     return <CurriculumPage key={route} route={route} />;
+  if (!route || route === '#entrance') return <PalaceEntrance />;
   return <FrontVowelLesson />;
 }
 

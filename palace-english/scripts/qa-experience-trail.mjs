@@ -334,7 +334,7 @@ async function main() {
       }, 'Reloaded formal listening did not finish migration and show its experience entry', 15000);
     };
 
-    await cdp.send('Page.navigate', { url: BASE });
+    await cdp.send('Page.navigate', { url: new URL('#lesson', BASE).href });
     await waitForCheck(() => cdp.evaluate('document.querySelector("main.stage h2") !== null'),
       'The initial lesson did not render', 15000);
     await cdp.evaluate(

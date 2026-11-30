@@ -141,7 +141,7 @@ async function main() {
       deviceScaleFactor: 1,
       mobile: false,
     });
-    await cdp.send('Page.navigate', { url: BASE });
+    await cdp.send('Page.navigate', { url: new URL('#lesson', BASE).href });
     await delay(800);
 
     const inspect = (selector) => cdp.evaluate(`(${INSPECT_FN})(${JSON.stringify(selector)})`);

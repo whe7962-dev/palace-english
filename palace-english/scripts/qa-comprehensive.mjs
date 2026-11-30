@@ -75,7 +75,7 @@ try {
   await send('Page.addScriptToEvaluateOnNewDocument', {source:`if(navigator.mediaDevices){
     navigator.mediaDevices.getUserMedia=async()=>{throw Error('Real microphone disabled in QA')};
   }`});
-  await send('Page.navigate', {url:base});
+  await send('Page.navigate', {url:new URL('#lesson', base).href});
   await click('[data-testid="confirm-meet-group"]');
   await click('[data-testid="confirm-sound"]');
   await wait('document.querySelector("main h2")?.textContent.includes("/ɪ/")', 'Formal second sound missing');
@@ -192,9 +192,11 @@ try {
     assert.ok(word);
     assert.ok(await page('!!document.querySelector("[data-testid=start-recording]")'));
     await click('button','开始指认');
-    const pairs=catalog.listening_items.filter(q=>q.type==='word_choice' && q.answer===text);
     const options=await page('Array.from(document.querySelectorAll(".challenge-choices button")).map(b=>b.textContent)');
-    const contrastOption=options.find(opt=>pairs.some(pair=>pair.options.includes(opt.split(' · ')[0]) && opt.split(' · ')[0]!==text));
+    const frame = ipa => ipa.replace(/[iɪɛæ]ː?/g, '_');
+    const valid = catalog.lessons.flatMap(lesson => lesson.words)
+      .filter(candidate => candidate.target_symbol !== word.target_symbol && frame(candidate.ipa_us) === frame(word.ipa_us));
+    const contrastOption = options.find(option => valid.some(candidate => candidate.text === option));
     assert.ok(contrastOption);
     await click('.challenge-choices button',word.target_symbol);
     await click('.challenge-choices button',contrastOption);

@@ -118,7 +118,7 @@ try {
     await send('Emulation.setTouchEmulationEnabled', {enabled:true,maxTouchPoints:2});
     // This counter observes any attempted microphone use in this temporary profile. It never opens a device.
     await send('Page.addScriptToEvaluateOnNewDocument', {source:`if(navigator.mediaDevices){window.qaMicRequests=0; navigator.mediaDevices.getUserMedia=async()=>{window.qaMicRequests++;throw new Error('unexpected microphone request');};}`});
-    await send('Page.navigate', {url:base});
+    await send('Page.navigate', {url:new URL('#lesson', base).href});
     await click(testId('confirm-meet-group'));
     await click(testId('confirm-sound'));
     await wait('document.querySelector("main h2")?.textContent.includes("/ɪ/")','Formal course did not reach /ɪ/');

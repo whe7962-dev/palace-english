@@ -1,0 +1,48 @@
+.palace-entrance {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 1rem;
+  padding: 1.25rem;
+  padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+  background: #804334;
+}
+.palace-entrance h1 { margin: 0; color: #fff2cb; font-size: clamp(2rem, 8vw, 4rem); }
+.palace-entrance p { margin: 0; color: #fff2cb; }
+.palace-door {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  overflow: hidden;
+  perspective: 65rem;
+  background: radial-gradient(ellipse at 50% 65%, #fff2cb, #7b6035);
+}
+.palace-door-leaf {
+  position: relative;
+  width: 50%;
+  background: repeating-linear-gradient(90deg, #804334 0, #8e4c3c 14%, #7b3e31 16%);
+  transform-origin: left;
+  transition: transform 850ms ease-in-out;
+}
+.palace-door-leaf + .palace-door-leaf { transform-origin: right; }
+.palace-door-leaf::after {
+  content: '';
+  position: absolute;
+  top: 48%;
+  right: clamp(1rem, 5vw, 3rem);
+  width: 1.15rem;
+  height: 1.15rem;
+  border: .24rem solid #e5b65b;
+  border-radius: 50%;
+  box-shadow: 0 0 0 .1rem #654221;
+}
+.palace-door-leaf + .palace-door-leaf::after { right: auto; left: clamp(1rem, 5vw, 3rem); }
+.palace-door.is-opening .palace-door-leaf { transform: rotateY(-87deg); }
+.palace-door.is-opening .palace-door-leaf + .palace-door-leaf { transform: rotateY(87deg); }
+@media (prefers-reduced-motion: reduce) {
+  .palace-door-leaf { transition: none; }
+}

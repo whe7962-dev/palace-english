@@ -98,7 +98,7 @@ try {
   await send('Page.addScriptToEvaluateOnNewDocument', {source:`if (navigator.mediaDevices) {
     navigator.mediaDevices.getUserMedia=async()=>{ throw Error('QA must not acquire a microphone'); };
   }`});
-  await send('Page.navigate', {url:base});
+  await send('Page.navigate', {url:new URL('#lesson', base).href});
   await click('confirm-meet-group');
   await openNotes();
   await edit('notebook-text', formalQuestion);

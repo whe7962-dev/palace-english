@@ -95,7 +95,7 @@ function ReadPrompt({ phoneme, onNext, last }: { phoneme: Phoneme; onNext: () =>
 }
 
 function ListenPrompt({ question, kind, onNext, nextLabel }: {
-  question: ListeningQuestion; kind: 'symbol' | 'word'; onNext: () => void; nextLabel: string;
+  question: ListeningQuestion; kind: 'symbol' | 'word'; onNext: (checked: boolean) => void; nextLabel: string;
 }) {
   const [heard, setHeard] = useState(false);
   const [method, setMethod] = useState<'ink' | 'choice'>('ink');
@@ -130,8 +130,8 @@ function ListenPrompt({ question, kind, onNext, nextLabel }: {
       {writing && target.teachingIpa === '/e/' ? '本课的 /e/ 也常写作 /ɛ/。' : ''}
     </div>}
     <div className="challenge-actions">
-      {answered ? <PrimaryButton onClick={onNext}>{nextLabel}</PrimaryButton>
-        : <GhostButton onClick={onNext}>跳过这题</GhostButton>}
+      {answered ? <PrimaryButton onClick={() => onNext(true)}>{nextLabel}</PrimaryButton>
+        : <GhostButton onClick={() => onNext(false)}>跳过这题</GhostButton>}
     </div>
   </>;
 }
@@ -139,6 +139,7 @@ function ListenPrompt({ question, kind, onNext, nextLabel }: {
 export function ChallengePractice({ onExit }: { onExit: () => void }) {
   const [stage, setStage] = useState(0);
   const [index, setIndex] = useState(0);
+  const [outcomes, setOutcomes] = useState<Record<string, boolean>>({});
   const [dictation] = useState(() => sampleFour('symbol'));
   const [contrast] = useState(() => sampleFour('word'));
   const [transfer] = useState(buildTransferItems);
@@ -185,7 +186,8 @@ export function ChallengePractice({ onExit }: { onExit: () => void }) {
     const label = `第 ${stage + 1} 关 · ${modes[stage]} · 本轮第 ${index + 1} 题`;
     return { unitId: course.id, modeId: COMPREHENSIVE_MODES[stage], itemId, label: visiblePrompt ? label + ' · ' + visiblePrompt : label };
   }
-  function advance() {
+  function advance(checked: boolean) {
+    if (count > 0) setOutcomes(previous => ({...previous, [stage + ':' + index]: checked}));
     if (index + 1 < count) { setIndex(index + 1); return; }
     setStage(stage + 1);
     setIndex(0);
@@ -195,8 +197,8 @@ export function ChallengePractice({ onExit }: { onExit: () => void }) {
       <SecondaryButton onClick={onExit}>返回综合关</SecondaryButton></header>
     {stage < modes.length ? <>
       <p className="challenge-step">第 {stage + 1} / {modes.length} 项 · {modes[stage]}{count > 0 && <> · {index + 1} / {count}</>}</p>
-      {count === 0 && <p role="status">本项缺少可用题目。<GhostButton onClick={advance}>跳过此项</GhostButton></p>}
-      {stage === 0 && phonemes[index] && <ReadPrompt key={phonemes[index].id} phoneme={phonemes[index]} onNext={advance} last={index + 1 === count} />}
+      {count === 0 && <p role="status">本项缺少可用题目。<GhostButton onClick={() => advance(false)}>跳过此项</GhostButton></p>}
+      {stage === 0 && phonemes[index] && <ReadPrompt key={phonemes[index].id} phoneme={phonemes[index]} onNext={() => advance(true)} last={index + 1 === count} />}
       {(stage === 1 || stage === 2) && questions[index] && <ListenPrompt key={stage + ':' + questions[index].id}
         question={questions[index]} kind={stage === 1 ? 'symbol' : 'word'} onNext={advance} nextLabel={nextLabel} />}
       {stage === 3 && transfer[index] && <TransferPrompt key={index} item={transfer[index]} onNext={advance} nextLabel={nextLabel} />}
@@ -204,6 +206,20 @@ export function ChallengePractice({ onExit }: { onExit: () => void }) {
       {stage === 5 && reading[index] && <WordReadingPrompt key={index} item={reading[index]} onNext={advance} nextLabel={nextLabel} />}
     </> : <>
       <p>本轮六项体验已结束。返回课程可以接着正式学习。</p>
+      <section aria-labelledby="challenge-summary-title" data-testid="challenge-summary">
+        <h2 id="challenge-summary-title">本轮练习小结</h2>
+        <p>这里记录练习情况。第一关只记录浏览过的发音提示，跳过的题可以留到下次练习。</p>
+        <ol>
+          {modes.map((mode, stageIndex) => {
+            const total = counts[stageIndex];
+            const checked = Array.from({length: total}, (_, itemIndex) => outcomes[stageIndex + ':' + itemIndex])
+              .filter(Boolean).length;
+            return <li key={mode}>{mode} · {total === 0 ? '暂无题目'
+              : stageIndex === 0 ? `已浏览 ${checked}/${total} 项`
+              : `已核对 ${checked} 题，跳过 ${total - checked} 题`}</li>;
+          })}
+        </ol>
+      </section>
       <ChallengeRecordingsButton />
     </>}
     <ChallengeMentor phonemeId={stage === 0 ? phonemes[index]?.id : undefined} />

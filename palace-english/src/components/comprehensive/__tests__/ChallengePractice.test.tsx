@@ -56,6 +56,10 @@ describe('综合关四音体验', () => {
       }
     }
     expect(host.querySelector('h1')?.textContent).toBe('四音体验结束');
+    const summary = host.querySelector('[data-testid="challenge-summary"]')!;
+    expect(summary.querySelectorAll('li')).toHaveLength(6);
+    expect(summary.textContent).toContain('已浏览 4/4 项');
+    expect(summary.textContent).toContain('已核对 0 题，跳过 4 题');
     await click('返回综合关');
     expect(exit).toHaveBeenCalledOnce();
     expect(localStorage.getItem(PROGRESS_STORAGE_KEY)).toBe('formal checkpoint');
@@ -161,14 +165,13 @@ describe('综合关四音体验', () => {
       expect(recorder.getAttribute('data-recording-item')).toBe('preview-word-' + word.id);
       expect(host.querySelector('.challenge-set')).toBeNull();
       covered[2].add(word.targetPhonemeId);
-      const pair = course.listeningQuestions.find(q => q.correctOptionId === word.text)!;
-      const contrastText = pair.options.find(option => option.text !== word.text)!.text;
-      const other = course.words.find(w => w.text === contrastText)!;
+      const frame = (ipa: string) => ipa.replace(/[iɪɛæ]ː?/g, '_');
+      const other = course.words.find(w => w.targetPhonemeId !== word.targetPhonemeId && frame(w.ipa) === frame(word.ipa))!;
       const symbol = (id: string) => course.phonemes.find(p => p.id === id)!.teachingIpa;
       await click('开始指认');
       await click(symbol(word.targetPhonemeId));
       expect(button('核对指认').disabled).toBe(true);
-      await click(other.text + ' · ' + symbol(other.targetPhonemeId));
+      await click(other.text);
       await click('核对指认');
       expect(host.querySelector('.challenge-feedback')?.textContent).toContain('两项都选对了');
       expect(host.querySelector('.challenge-feedback')?.textContent).not.toMatch(/发音通过|发音达标/);
