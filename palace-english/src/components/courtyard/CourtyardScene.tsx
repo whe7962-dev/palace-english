@@ -1,4 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import basketballBear from '../../assets/courtyard/basketball-bear.webp';
+import fanWolf from '../../assets/courtyard/fan-wolf.webp';
+import lanternLamb from '../../assets/courtyard/lantern-lamb.webp';
+import umbrellaSquirrel from '../../assets/courtyard/umbrella-squirrel.webp';
 import type { Phoneme } from '../../types/course';
 import {
   LENS_KEYBOARD_STEP,
@@ -13,6 +17,23 @@ import {
   type Point,
 } from '../../domain/sceneGeometry';
 import type { SceneHotspot } from '../../domain/sceneHotspots';
+
+interface PhonemeIllustration {
+  src: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  feetX: number;
+}
+
+// Keep each prop's IPA inside the focused lens and the character above the lower scene edge.
+const phonemeIllustrations: Partial<Record<string, PhonemeIllustration>> = {
+  'i-long': { src: lanternLamb, x: -76, y: -87, width: 108, height: 112, feetX: -44 },
+  'i-short': { src: fanWolf, x: -29, y: -50, width: 88, height: 116, feetX: 11 },
+  'e-mid': { src: basketballBear, x: -32, y: -68, width: 110, height: 118, feetX: 18 },
+  ae: { src: umbrellaSquirrel, x: -42, y: -63, width: 79, height: 86, feetX: 0 },
+};
 
 interface Props {
   phonemes: Phoneme[];
@@ -234,7 +255,7 @@ export function CourtyardScene({
         />
         {showLens ? (
           <>
-            <g clipPath={`url(#${clipId})`} style={{ pointerEvents: 'none' }}>
+            <g clipPath={`url(#${clipId})`} style={{ pointerEvents: 'none' }} aria-hidden="true">
               <g transform={`translate(${lens.x} ${lens.y}) scale(${LENS_ZOOM}) translate(${-lens.x} ${-lens.y})`}>
                 <Scene
                   phonemes={phonemes}
@@ -364,6 +385,7 @@ function Scene({ phonemes, hotspots, anchorPhonemeId, previewHotspotId, onActiva
       })}
       {phonemes.map((phoneme) => {
         const point = percentToScene(phoneme.courtyardPosition);
+        const illustration = phonemeIllustrations[phoneme.id];
         const active = phoneme.id === anchorPhonemeId || previewHotspotId === `hotspot-phoneme-${phoneme.id}`;
         const selfHotspot: SceneHotspot = {
           id: `hotspot-phoneme-${phoneme.id}`,
@@ -380,6 +402,7 @@ function Scene({ phonemes, hotspots, anchorPhonemeId, previewHotspotId, onActiva
             key={phoneme.id}
             transform={`translate(${point.x} ${point.y})`}
             role={onActivate ? 'button' : undefined}
+            aria-label={onActivate ? phoneme.teachingIpa : undefined}
             tabIndex={onActivate ? 0 : undefined}
             style={{ cursor: onActivate ? 'pointer' : 'default' }}
             onClick={() => onActivate?.(selfHotspot)}
@@ -390,12 +413,33 @@ function Scene({ phonemes, hotspots, anchorPhonemeId, previewHotspotId, onActiva
               }
             }}
           >
-            <ellipse cy="28" rx="36" ry="10" fill="rgba(70, 60, 40, 0.18)" />
-            <path d="M-28 16 L-22 -30 L22 -30 L28 16 Z" fill={active ? '#f4efe0' : '#efe4c8'} stroke="#b79b68" strokeWidth="3" />
-            <path d="M-22 -30 L0 -42 L22 -30" fill="#d7c398" stroke="#b79b68" strokeWidth="3" />
-            <text className="spot-label" textAnchor="middle" y="2">
-              {phoneme.teachingIpa}
-            </text>
+            {illustration ? (
+              <>
+                <ellipse
+                  cx={illustration.feetX}
+                  cy={illustration.y + illustration.height - 5}
+                  rx="28"
+                  ry="6"
+                  fill={active ? '#d2b579' : 'rgba(70, 60, 40, 0.15)'}
+                />
+                <image
+                  href={illustration.src}
+                  x={illustration.x}
+                  y={illustration.y}
+                  width={illustration.width}
+                  height={illustration.height}
+                />
+              </>
+            ) : (
+              <>
+                <ellipse cy="28" rx="36" ry="10" fill="rgba(70, 60, 40, 0.18)" />
+                <path d="M-28 16 L-22 -30 L22 -30 L28 16 Z" fill={active ? '#f4efe0' : '#efe4c8'} stroke="#b79b68" strokeWidth="3" />
+                <path d="M-22 -30 L0 -42 L22 -30" fill="#d7c398" stroke="#b79b68" strokeWidth="3" />
+                <text className="spot-label" textAnchor="middle" y="2">
+                  {phoneme.teachingIpa}
+                </text>
+              </>
+            )}
           </g>
         );
       })}
